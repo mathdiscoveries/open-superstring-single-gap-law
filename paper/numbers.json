@@ -1,0 +1,169 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "determinant equals product",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "leading term for large dimension",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "double sums in four dimensions",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gap sets, first levels and two-step growth",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "both sectors fill every level through the fourth",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "cmpdegree",
+      "note": "input_param: degree in u for the two comparisons",
+      "raw": "30"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "scalar": "$1$ & $4$ & $1,2,2,2$ & $2,2,2$ & $1$ & $0$ & $2$ & $1$\\\\\n$2$ & $6$ & $0,2,3,4$ & $1,2,4$ & $0$ & $1$ & $1$ & $1$\\\\\n$3$ & $8$ & $0,1,3,4$ & $1,1,4$ & $0$ & $0$ & $2$ & $0$\\\\\n$4$ & $10$ & $0,1,2,4$ & $1,1,3$ & $0$ & $0$ & $1$ & $1$\\\\\n$\\ge5$ & $\\ge12$ & $0,1,2,3$ & $1,1,3$ & $0$ & $0$ & $1$ & $0$\\\\",
+    "ten": "$(1)$ & $1$ & $0$ & $1$ & $1$ & $4$ & $5$ & $14$\\\\\n$(2)$ & $0$ & $1$ & $0$ & $2$ & $2$ & $9$ & $12$\\\\\n$(3)$ & $0$ & $0$ & $1$ & $0$ & $3$ & $3$ & $12$\\\\\n$(1,1,1)$ & $0$ & $1$ & $0$ & $2$ & $3$ & $10$ & $15$\\\\\n$0$ & $-1$ & $0$ & $0$ & $1$ & $1$ & $3$ & $3$\\\\\n$(1,1)$ & $0$ & $0$ & $1$ & $2$ & $4$ & $8$ & $17$\\\\\n$(2,1)$ & $0$ & $0$ & $1$ & $2$ & $5$ & $10$ & $24$\\\\"
+  },
+  "values": {
+    "checked": {
+      "auxiliary": false,
+      "key": "checked",
+      "note": "",
+      "ratio": null,
+      "raw": "85",
+      "tex": "85",
+      "word": "eighty-five"
+    },
+    "cmpdegree": {
+      "auxiliary": false,
+      "key": "cmpdegree",
+      "note": "input_param: degree in u for the two comparisons",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "cudiagrams": {
+      "auxiliary": false,
+      "key": "cudiagrams",
+      "note": "",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "curank": {
+      "auxiliary": false,
+      "key": "curank",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "dimform": {
+      "auxiliary": false,
+      "key": "dimform",
+      "note": "",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "dimtwo": {
+      "auxiliary": false,
+      "key": "dimtwo",
+      "note": "",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "dspin": {
+      "auxiliary": false,
+      "key": "dspin",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "scalarfive": {
+      "auxiliary": false,
+      "key": "scalarfive",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "scalarsix": {
+      "auxiliary": false,
+      "key": "scalarsix",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "secondKinds": {
+      "auxiliary": false,
+      "key": "secondKinds",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "states1": {
+      "auxiliary": false,
+      "key": "states1",
+      "note": "",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "states2": {
+      "auxiliary": false,
+      "key": "states2",
+      "note": "",
+      "ratio": null,
+      "raw": "1152",
+      "tex": "1152",
+      "word": "one thousand one hundred fifty-two"
+    },
+    "states3": {
+      "auxiliary": false,
+      "key": "states3",
+      "note": "",
+      "ratio": null,
+      "raw": "7680",
+      "tex": "7680",
+      "word": "seven thousand six hundred eighty"
+    },
+    "states4": {
+      "auxiliary": false,
+      "key": "states4",
+      "note": "",
+      "ratio": null,
+      "raw": "42112",
+      "tex": "42{,}112",
+      "word": "forty-two thousand one hundred twelve"
+    }
+  }
+}
