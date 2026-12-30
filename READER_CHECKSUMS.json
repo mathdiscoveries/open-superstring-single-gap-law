@@ -1,0 +1,466 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "54dfa574a0582491fe175d7f8824d37db20ea8ab21be2a4433b0def3f5e55c45",
+      "source_lines": 10,
+      "reader_sha256": "ec1c93552436ea947922c68ddab803ff289c43493e43e614b19cb4603e1c656e",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OpenSuperstringRowOddColumnGap/Defs.lean",
+      "source_sha256": "379a5f6cc4d326db0804263610f85c792e2f7d21183163edbbc75e1e9d412eec",
+      "source_lines": 317,
+      "reader_sha256": "379a5f6cc4d326db0804263610f85c792e2f7d21183163edbbc75e1e9d412eec",
+      "reader_lines": 317,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a134463655266d93bd7e9f3cedb98b1f552281f9363940f6dcb4b4f418927978",
+      "dossier_code_sha256": "6e899580dd7a9f36ce9ded90bf4e9fa4ddacead5c2542d0e024c559a1d01afae",
+      "dossier_doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "mod_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "mod_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "mod_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OpenSuperstringRowOddColumnGap/HighestWeightSpace.lean",
+      "source_sha256": "d509b1314cb7cf4faa15a87b7a81dba1293b301f2a51093ae3fdcd5e99f14c81",
+      "source_lines": 396,
+      "reader_sha256": "d509b1314cb7cf4faa15a87b7a81dba1293b301f2a51093ae3fdcd5e99f14c81",
+      "reader_lines": 396,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2b21b579be643563edd54108b2fff6c17d96259183a6b1599cabacd9b203572b",
+      "dossier_code_sha256": "349252ffc7e83d322d5dc3e545c1404138abacb88852d3c73acc31198609113c",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "mod_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "mod_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OpenSuperstringRowOddColumnGap/RamondDet.lean",
+      "source_sha256": "01b2a2bce340691a7c75e9e717a5dce2a413fadc6cae96a6ce7ba368f45b1e2c",
+      "source_lines": 153,
+      "reader_sha256": "01b2a2bce340691a7c75e9e717a5dce2a413fadc6cae96a6ce7ba368f45b1e2c",
+      "reader_lines": 153,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "903dbd37a0e9fdb5d1a220b0a48701267b62ef0ee50f2eb018b26fadfe8273ae",
+      "dossier_code_sha256": "a1948f8ed96997ac62b52f5f698739357b4be78162bd769e2417deeb045759c9",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OpenSuperstringRowOddColumnGap/fidelity-packet-record.json",
+      "source_sha256": "ba86b539f19cb5481697cd8ab0d6f7b4ceb1193fc4f4532f030e760d8c2ab00e",
+      "source_lines": 154,
+      "reader_sha256": "4e860e7173b386d36f0f255b7bb72c29fc5bd366e026de90d08a90a0bdeacf93",
+      "reader_lines": 149,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "OpenSuperstringRowOddColumnGap/fidelity.json",
+      "source_sha256": "b3be04d8069b79ab8a79f26ca5621897a0307143c077548ddef895b7ead56f1d",
+      "source_lines": 872,
+      "reader_sha256": "ce2e236fd93cf8544c1252ba38394c959cadab774c5e9296c82a44bffa0ca835",
+      "reader_lines": 854,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "OpenSuperstringRowOddColumnGap/receipt.json",
+      "source_sha256": "bcb32a9119a0c33669b3fd8333f221a54417d1bb3fa60792f2a6a6b47f3cc5b1",
+      "source_lines": 7180,
+      "reader_sha256": "2afbf120c1e4c1fe95e54765fe10d2cd56dff3b24760f9fde7127af6bc773f6d",
+      "reader_lines": 6503,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "a9ffd24778a6bca6cd7e3db0aafe0f1c9617fe809ec453fdff59a2c41cc71fae",
+      "source_lines": 110,
+      "reader_sha256": "d6b74bd77c3cd9c915b577f4b05b9002ae641fb18402473c711faf8914de1a1b",
+      "reader_lines": 112,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "d2f00f16ef222b63d85a98535dc6293ab9f20d3c35dc236081a9cbd572a8f5a2",
+      "source_lines": 393,
+      "reader_sha256": "2fd28112aa76404eb69f6de8483797b5cacac34e9f0215ca0db305e71c389ada",
+      "reader_lines": 388,
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "89a46faa46153f2ebd49275ed06e8cfc5536b205924eb29a2a9b94840b0a3c65",
+      "source_lines": 104,
+      "reader_sha256": "99a6319d459b78e509c8da545c00c57d488490f12e7003282508c795d7d14b51",
+      "reader_lines": 106,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/proof.md",
+      "source_sha256": "b367fed0f7480113b4b566362916e25d080cf12c1f410c1a3af5db530df09a95",
+      "source_lines": 368,
+      "reader_sha256": "31ae66370cf908591f3874ea2a0117c90f3e8ad40c3a39e40f5c616406c75a44",
+      "reader_lines": 370,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

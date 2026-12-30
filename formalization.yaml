@@ -1,0 +1,388 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Open Superstring Single-Gap Law"
+  description: For even D=2r+2>=4 the projected light-cone character series of the open superstring is treated
+    as a formal family of combinations of characters of SO(D-1) and Spin(D-1), genuine characters at the
+    massive levels N>=1. A gap is a level of zero multiplicity after the first level at which an irreducible
+    character has positive multiplicity in its sector’s level range. In the Neveu-Schwarz sector, counted from
+    the massless level N=0, every irreducible character has a first level of positive multiplicity. Only the
+    next level can be a gap. This happens exactly for single rows (only the vector if D=4), columns of odd
+    height 3<=h<=r and the scalar outside D=6,10. Each unprojected Neveu-Schwarz series factors as an infinite
+    product. In positive degree the oscillator derivation is injective, giving weak Ramond growth and no gaps
+    for N>=1. Basile and Markou found the depth-one exclusions for D=10. Weyl's character formula is not
+    formalized and serves only to interpret the statements. Lean proves all 14 compared statements without
+    external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the
+    proof. https://mathdiscoveries.org/results/open-superstring-single-gap-law
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - hep-th
+  - math.CO
+  - math.RT
+  msc2020:
+  - 81T30
+  - 17B10
+  - 05E05
+sources:
+- title: "Open Superstring Single-Gap Law"
+  authors:
+  - Tyler B. Hughes
+  id: "https://doi.org/10.5281/zenodo.25793358"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25793358"
+  relationship: formalizes
+  author_endorsement: participated
+  note: "The companion paper presents the gap law. The 14 compared statements include its two opening theorems. The source proof and the Lean argument are compared in sources/lean-proof.md. Companion page: https://mathdiscoveries.org/results/open-superstring-single-gap-law."
+- title: On the deep superstring spectrum
+  authors:
+  - Thomas Basile
+  - Chrysoula Markou
+  id: https://arxiv.org/abs/2405.18467
+  type: paper
+  location: arXiv:2405.18467, Section 4.3
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Section 4.3 rules out depth w = 1 for one-row diagrams and p-forms in the D = 10 Neveu-Schwarz sector.
+    In the projected series, the resulting vanishing one level after first appearance was already known for rows and odd columns.
+    Even columns have no such gap.
+    The theorem critical_dimension_law recovers the projected exclusions for rows and the three-form by a product argument and classifies all remaining gaps at D = 10.
+- title: The growth of SO(9) super-representations in Type II string theory
+  authors:
+  - Alessandro Georgoudis
+  - Joseph A. Minahan
+  - Gustav Ström
+  - Athanasios Zoumis
+  id: https://arxiv.org/abs/2609.04107
+  type: paper
+  location: arXiv:2609.04107, Section 6.1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Rule (6.1) says, from computed data for D = 10 and levels n ≥ 3, which representations of SO(9) are
+    present. Its only stated exception is the symmetric tensor [n,0,0,0] at level n, which agrees with the
+    gaps of the single rows. The rule is empirical. The single-row case of critical_dimension_law extends this
+    exception to every n ≥ 1 in the D = 10 Neveu-Schwarz sector. In the product proof of gap_row, applying
+    gap_one with leadExp_row gives first level n − 1 and zero multiplicity at level n. The rest of Rule (6.1)
+    is not formalized.
+- title: Symmetry patterns in the mass spectra of dual string models
+  authors:
+  - Thomas L. Curtright
+  - Charles B. Thorn
+  id: https://doi.org/10.1016/0550-3213(86)90525-0
+  type: paper
+  location: Nuclear Physics B 274 (1986), 520-558
+  relationship: background
+  author_endorsement: not-contacted
+  note: Exact generating functions for the multiplicity of a representation at every mass level, and empirical rules. The
+    full text was not opened; the account follows the abstract and Curtright's review, which gives such formulas as lattice
+    sums with alternating signs.
+- title: Spin content of string models
+  authors:
+  - Thomas L. Curtright
+  - G. I. Ghandour
+  - Charles B. Thorn
+  id: https://doi.org/10.1016/0370-2693(86)91076-2
+  type: paper
+  location: Physics Letters B 182 (1986), 45-52
+  relationship: background
+  author_endorsement: not-contacted
+  note: Expands the counting functions of the spinning string in supergroup characters. The full text was not opened; the
+    account follows the abstract and Curtright's review.
+- title: Spin content of the bosonic string
+  authors:
+  - Thomas L. Curtright
+  - Charles B. Thorn
+  - J. Goldstone
+  id: https://doi.org/10.1016/0370-2693(86)90329-1
+  type: paper
+  location: Physics Letters B 175 (1986), 47-52
+  relationship: background
+  author_endorsement: not-contacted
+  note: The generating function for the bosonic string, without worldsheet fermions. Only the abstract was read.
+- title: Counting symmetry patterns in the spectra of strings
+  authors:
+  - Thomas L. Curtright
+  id: https://web.archive.org/web/20200214100242id_/http://inspirehep.net/record/234762/files/CountingStringStates.pdf
+  type: paper
+  location: Section III
+  relationship: background
+  author_endorsement: not-contacted
+  note: Open review of the results of 1986. It writes the Neveu-Schwarz and Ramond distributions for SO(2N+1) and Spin(2N+1), respectively, as a prefactor
+    times a signed sum. The leading term of each sum is a product, and for the scalar the review gives it as the distribution
+    in the limit of large D. So a product for a single representation was known in that limit. For a fixed D the review states
+    no product and no result about zeros, positivity or growth.
+- title: Spectrum-generating functions for strings and superstrings
+  authors:
+  - R. J. Farmer
+  - R. C. King
+  - B. G. Wybourne
+  id: https://doi.org/10.1088/0305-4470/21/21/009
+  type: paper
+  location: Journal of Physics A 21 (1988), 3979-4007
+  relationship: background
+  author_endorsement: not-contacted
+  note: Multiplicities from series of Schur functions with modification rules for SO(D-1), and tables up to level 6. The
+    full text was not opened; the account follows the abstract and the zbMATH review.
+- title: Review of Spectrum-generating functions for strings and superstrings
+  authors:
+  - J. Van der Jeugt
+  id: https://zbmath.org/4073237
+  type: other
+  location: Zbl 0657.17015
+  relationship: background
+  author_endorsement: not-contacted
+  note: The review of the paper by Farmer, King and Wybourne that the account above follows.
+- title: Light-cone formulation and spin spectrum of non-critical fermionic string
+  authors:
+  - Marcin Daszkiewicz
+  - Zbigniew Hasiewicz
+  - Zbigniew Jaskolski
+  id: https://arxiv.org/abs/hep-th/9902109
+  type: paper
+  location: arXiv:hep-th/9902109, Section 4, https://doi.org/10.1016/S0370-2693(99)00338-X
+  relationship: background
+  author_endorsement: not-contacted
+  note: "A non-critical fermionic string with additional longitudinal excitations. Its multiplicities for d = 4 are an alternating double sum, without a statement about gaps. As printed, the Neveu-Schwarz sums over l and m start at 1. When both start at 0, the formula reproduces the integer spins in Fig. 1 of that paper, and for the spins 0 to 6 and through degree 30 in u it equals the Neveu-Schwarz series of this package for r = 1 times the factor of the longitudinal excitations. The published version is doi:10.1016/S0370-2693(99)00338-X."
+- title: Light-cone formulation and spin spectra of massive strings
+  authors:
+  - Marcin Daszkiewicz
+  - Zbigniew Jaskolski
+  id: https://arxiv.org/abs/hep-th/0005097
+  type: paper
+  location: arXiv:hep-th/0005097, Section 3, https://doi.org/10.1016/S0370-2693(00)00666-3
+  relationship: background
+  author_endorsement: not-contacted
+  note: "The light-cone formulation of a discrete series of non-critical fermionic strings. In its Section 3 the Neveu-Schwarz multiplicities for d = 4 are the alternating double sum of arXiv:hep-th/9902109 times a power of the variable and the character of a unitary representation of the super-Virasoro algebra, without a statement about gaps. In the printed NS formula the spin j and the two indices r and k start at 1. Taking j and r from 0 and k from 1, the double sum times p(t)^3 with t = u^2 agrees with the unprojected rank-one Neveu-Schwarz series for spins 0 to 6 through degree 30 in u. The published version is doi:10.1016/S0370-2693(00)00666-3."
+- title: The covariant perturbative string spectrum
+  authors:
+  - Davide Forcella
+  - Amihay Hanany
+  - Jan Troost
+  id: https://arxiv.org/abs/1007.2622
+  type: paper
+  location: arXiv:1007.2622, Section 3.1, https://doi.org/10.1016/j.nuclphysb.2011.01.002
+  relationship: background
+  author_endorsement: not-contacted
+  note: The generating function for D = 10 in terms of SO(9) characters. It calls the positivity of the coefficients plausible
+    and a challenge to prove. The published version is doi:10.1016/j.nuclphysb.2011.01.002.
+- title: Refined Partition Functions for Open Superstrings with 4, 8 and 16 Supercharges
+  authors:
+  - Dieter Lüst
+  - Noppadol Mekareeya
+  - Oliver Schlotterer
+  - Andrew Thomson
+  id: https://arxiv.org/abs/1211.1018
+  type: paper
+  location: arXiv:1211.1018, Section 2.2.1, Section 2.3.1, Section 6.2, https://doi.org/10.1016/j.nuclphysb.2013.08.003
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Mainly counts supermultiplets, with tables up to level 25 and empirical first levels. For d = 4 the signed double sums give the Neveu-Schwarz series for integer spins of SO(3) in equation (2.28) and the Ramond series with doubled multiplicities for half-integer spins of Spin(3) in equation (2.45). They are the series of this package for r = 1, the Neveu-Schwarz series before the projection and the series of ZR2, twice the Ramond series. This was checked for seven weights through degree 30. No product for a fixed spin and no statement about gaps was found in those sections. The published version is doi:10.1016/j.nuclphysb.2013.08.003."
+- title: Unraveling the Spectrum of the Open String
+  authors:
+  - Bruno Bucciotti
+  - Felipe Figueroa
+  - Guilherme L. Pimentel
+  id: https://arxiv.org/abs/2511.07524
+  type: paper
+  location: arXiv:2511.07524
+  relationship: background
+  author_endorsement: not-contacted
+  note: Oscillator realizations of states and of Regge trajectories of the bosonic open string. The documented
+    comparison for arXiv:2511.07524 used only the abstract, as recorded in the bfp row of the companion
+    paper’s references-checked.md. The “long arXiv papers” entry under “Not searched” in sources/litsearch.md
+    does not establish a full-text check of this work.
+- title: An excursion into the string spectrum
+  authors:
+  - Chrysoula Markou
+  - Evgeny Skvortsov
+  id: https://arxiv.org/abs/2309.15988
+  type: paper
+  location: arXiv:2309.15988
+  relationship: background
+  author_endorsement: not-contacted
+  note: Trajectories of the bosonic string one level above their first appearance, counted by the number of rows.
+- title: Growth of so(9) massive representations in string theory
+  authors:
+  - Athanasios Zoumis
+  id: https://www.diva-portal.org/smash/get/diva2:2084246/FULLTEXT01.pdf
+  type: other
+  location: Uppsala University thesis, 2026
+  relationship: background
+  author_endorsement: not-contacted
+  note: Zoumis computes the decomposition of the left-moving spectrum of type II strings and reports an empirical rule.
+- title: Howe duality and combinatorial character formula for orthosymplectic Lie superalgebras
+  authors:
+  - Shun-Jen Cheng
+  - R. B. Zhang
+  id: https://arxiv.org/abs/math/0206036
+  type: paper
+  location: arXiv:math/0206036
+  relationship: background
+  author_endorsement: not-contacted
+  note: The orthosymplectic character formulas from Howe duality multiply signed sums of hook Schur polynomials by a weight monomial and a rational product. The authors do not specialize these formulas to the oscillator degrees of a string.
+- title: Representation degeneracies for Neveu-Schwarz strings
+  authors:
+  - OEIS Foundation
+  id: https://oeis.org/A005295
+  type: other
+  location: OEIS A005295
+  relationship: background
+  author_endorsement: not-contacted
+  note: A finite table of numbers taken from the paper by Curtright and Thorn.
+- title: String and Superstring Spectra
+  authors:
+  - Ronald C. King
+  id: https://doi.org/10.1007/978-1-4613-0787-7_36
+  type: paper
+  location: Symmetries in Science III (1989), 545-557
+  relationship: background
+  author_endorsement: not-contacted
+  note: This chapter could not be opened, so its content was not compared.
+- title: Generating functions for some series of characters of classical Lie groups
+  authors:
+  - Ronald C. King
+  id: https://arxiv.org/abs/2303.00576
+  type: paper
+  location: arXiv:2303.00576
+  relationship: background
+  author_endorsement: not-contacted
+  note: Finite products over the torus variables, expanded in characters of the classical groups. The introduction, the parts on characters and dual pairs, and the conclusion were read, and the rest was searched. No product over string oscillators and no statement on gaps or growth was found.
+- title: Spin multiplicities
+  authors:
+  - Thomas L. Curtright
+  - Thomas S. Van Kortryk
+  - Cosmas K. Zachos
+  id: https://arxiv.org/abs/1607.05849
+  type: paper
+  location: arXiv:1607.05849, https://doi.org/10.1016/j.physleta.2016.12.006
+  relationship: background
+  author_endorsement: not-contacted
+  note: The number of times spin s occurs in the n-fold tensor power of spin j, with asymptotics. It concerns tensor powers of one representation of SU(2) and not the oscillator series of a string. The published version is doi:10.1016/j.physleta.2016.12.006.
+lean:
+  version: leanprover/lean4:v4.35.0
+  mathlib_version: v4.35.0
+  target: OpenSuperstringRowOddColumnGap
+  challenge_file: Challenge.lean
+  solution_file: Solution.lean
+  comparator_config: comparator.json
+  verify_file: OpenSuperstringRowOddColumnGap/Verify.lean
+  sanity_file: OpenSuperstringRowOddColumnGap/Sanity.lean
+verification:
+  status: verified
+  compared_theorems: 14
+  exact_claims: 26
+  total_claims: 27
+  claims_counted_in: "OpenSuperstringRowOddColumnGap/receipt.json"
+  sorry_count: 0
+  native_decide_count: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  human_refereed: false
+  disclosure: Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+related_formalizations: []
+status:
+  scope: All 14 compared statements under their stated hypotheses. They cover every claim of sources/target.md, except that the
+    massive levels are characters of genuine representations, which needs the character formula of Weyl. BARRIERS.md
+    lists what is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: Lean 4 and Mathlib
+    tool_setup: Lean module builds and axiom reports.
+    prompting_notes: Write the formal statements from the written claims, then prove them and compare the Lean proof with
+      the written proof.
+  spend_usd: not tracked
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+fidelity:
+  divergences: No statement is weakened. An irreducible character is represented by the quotient of a Weyl numerator by
+    the Weyl denominator; the character formula of Weyl, which identifies this quotient with the character of an irreducible
+    representation, is not formalized. The Lean proof replaces several steps of the written proof, among them the injection
+    of colored partitions and the complete reducibility for Sp(2r) in the Ramond sector. sources/lean-proof.md lists every
+    step.
+review:
+  status: unchecked
+  reviewers: []
+alignment:
+  namespace: OpenSuperstringRowOddColumnGap
+  theorems:
+  - name: open_superstring_gap_law
+    informal: 'For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: in the Neveu-Schwarz sector (levels
+      N ≥ 0) λ occurs, and its gap set is empty or {1}. It is {1} exactly if λ is a row (k) with k ≥ 1 (and k = 1 if r =
+      1), a column (1^h) with h odd and 3 ≤ h ≤ r, or the scalar with r not 2 or 4. In the Ramond sector (levels N ≥ 1)
+      the weight λ + (1/2, ..., 1/2) occurs, its multiplicity is weakly increasing, and its gap set is empty.'
+  - name: ns_factorization
+    informal: 'For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers that is not zero: the Neveu-Schwarz
+      multiplicity series is u^E(r,λ) times the product over m ≥ 1 of (1 + u^(2m-1))^(α̃_m) divided by the product over
+      k ≥ 1 of (1 - u^(2k))^(β̃_k). All these exponents are nonnegative, β̃_1 = d(λ) - 1 with d(λ) the number of distinct
+      nonzero parts, and β̃_2 ≥ 1.'
+  - name: ns_scalar_factorization
+    informal: For r ≥ 1 the Neveu-Schwarz multiplicity series of the scalar is (1 - u) times the product over m ≥ 1 of (1
+      + u^(2m-1))^(α̃_m) divided by the product over k ≥ 1 of (1 - u^(2k))^(β̃_k), with the exponents for λ = 0. They are
+      given in closed form, are nonnegative, satisfy α̃_1 = β̃_1 = 0, and satisfy α̃_k ≤ β̃_k ≤ α̃_(k+1) for k ≥ 2.
+  - name: ns_nonneg
+    informal: 'For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: the coefficient of u^n in the Neveu-Schwarz
+      multiplicity series is nonnegative for n ≥ 2, and for every n ≥ 0 if λ is not zero. So the multiplicities at the levels
+      N ≥ 1 are nonnegative.'
+  - name: ns_massless_level
+    informal: 'For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: the Neveu-Schwarz multiplicity at level
+      0 is -1 for the scalar, 1 for the vector (1) and 0 for every other λ. If only the levels N ≥ 1 count, the vector first
+      occurs at level 2 and has no gap, and for every other λ the first level and the gap set do not change.'
+  - name: ns_gap_classification
+    informal: 'For r ≥ 1: every weakly decreasing λ is zero, a rectangle (k^h) with k ≥ 1 and 1 ≤ h ≤ r, or has at least
+      two distinct nonzero parts. The theorem gives the Neveu-Schwarz gap set in each case, and the first level min(r, 3)
+      of the scalar. The gap set is empty for rectangles with k ≥ 2 and 2 ≤ h ≤ r and for every λ with at least two distinct
+      nonzero parts.'
+  - name: ns_growth
+    informal: 'For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: if λ has at least two distinct nonzero
+      parts, the Neveu-Schwarz multiplicity is weakly increasing in the level N ≥ 0. If λ is not zero, the multiplicity
+      at level N + 2 is at least that at level N, for every N ≥ 0.'
+  - name: ns_scalar_levels
+    informal: 'For r ≥ 1 and the scalar: the coefficients of u^0 and u^1 in the Neveu-Schwarz multiplicity series are 1
+      and -1, and those of u^n with n ≥ 2 are nonnegative. The theorem gives the multiplicities at the levels 1 to 4 for
+      r = 1, 2, 3, 4 and for all r ≥ 5, and says that they are at least 1 at every level N ≥ 5.'
+  - name: ramond_law
+    informal: 'For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: the Ramond multiplicity of λ + (1/2,
+      ..., 1/2) is a natural number at every level N ≥ 1 and weakly increasing in N ≥ 1. The weight occurs at some level
+      N ≥ 1, the first one is 2 if λ = 0, and the gap set is empty.'
+  - name: ramond_derivation
+    informal: 'For every r ≥ 0: the free graded-commutative algebra over the complex numbers on even generators a and odd
+      generators b, with modes n ≥ 1 and 2r upper indices, has exactly one linear map D with the Leibniz rule that sends
+      each generator of mode n to n times the generator of mode n + 1 with the same index. Its kernel is the constants.
+      It commutes with every algebra endomorphism that acts on the upper indices by one matrix, the same for all modes and
+      both kinds of generators.'
+  - name: ramond_growth_by_derivation
+    informal: 'For every r ≥ 0 and a weakly decreasing λ of r natural numbers: at every level N ≥ 0 the highest weight vectors
+      of degree N and weight λ for the Lie algebra sp(2r), in the same graded-commutative algebra, form a finite-dimensional
+      space, and the Ramond multiplicity of λ + (1/2, ..., 1/2) is half of its dimension. A linear map D as in the previous
+      entry exists, and every such D maps this space for N ≥ 1 injectively into the one for N + 1. Therefore the Ramond
+      multiplicity is weakly increasing in N ≥ 1.'
+  - name: critical_dimension_law
+    informal: 'For D = 10 and a weakly decreasing λ of 4 natural numbers: the Neveu-Schwarz gap set (levels N ≥ 0) is empty
+      or {1}, and it is {1} exactly for the rows (k) with k ≥ 1 and for (1,1,1). The theorem gives the first levels of (1,1,1)
+      and of the scalar, which are 1 and 3. The Ramond multiplicity is weakly increasing over the levels N ≥ 1, and its
+      gap set is empty.'
+  - name: character_expansion
+    informal: 'For every r ≥ 0: the Weyl numerator for the weight 0 is the Weyl denominator of B_r. In the numerator of
+      a weakly decreasing nonnegative weight μ, a weakly decreasing nonnegative weight ν has the coefficient 1 if ν = μ
+      and 0 otherwise.
+      After multiplication by the denominator, the degree coefficients of the Neveu-Schwarz series and twice
+      the Ramond series are finite sums of numerators with coefficients cNS and mR2 (= 2 mR), respectively.'
+  - name: partial_products_stable
+    informal: 'For every r ≥ 0, every vector λ of r natural numbers, in any order, and K ≥ n: the coefficient of degree n of
+      the product over 1 ≤ m ≤ K equals that of the infinite product. This holds for the Neveu-Schwarz series, for twice the
+      Ramond series, whose products carry the spinor character as a fixed factor, and for the two products over m ≥ 1 of
+      (1 + u^(2m-1))^max(α̃_m, 0) and of (1 - u^(2m))^max(β̃_m, 0). For r ≥ 1 and weakly decreasing λ no exponent is negative,
+      and these two are the numerator and the denominator of the product formula.'

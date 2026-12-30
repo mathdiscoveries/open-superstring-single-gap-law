@@ -1,0 +1,539 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.Ccount",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (r k : ℕ) => if k ≤ r then r + 1 - k / 2 else if k ≤ 2 * r - 1 then r - k / 2 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.Dminus",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ → ℕ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (k : ℕ) =>\n  {p : Fin r × Fin r |\n      p.1 < p.2 ∧\n        OpenSuperstringRowOddColumnGap.Lval r lam p.1 = OpenSuperstringRowOddColumnGap.Lval r lam p.2 + 2 * k}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.Dplus",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ → ℕ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (k : ℕ) =>\n  {p : Fin r × Fin r |\n      p.1 < p.2 ∧\n        OpenSuperstringRowOddColumnGap.Lval r lam p.1 + OpenSuperstringRowOddColumnGap.Lval r lam p.2 = 2 * k}.card"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.Fock",
+      "type": "ℕ → Type",
+      "value": "fun (r : ℕ) => TensorProduct ℂ (MvPolynomial (ℕ × Fin (2 * r)) ℂ) (ExteriorAlgebra ℂ (ℕ × Fin (2 * r) →₀ ℂ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.IsDegree",
+      "type": "(r : ℕ) → (OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r) → Prop",
+      "value": "fun (r : ℕ) (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r) =>\n  (∀ (x y : OpenSuperstringRowOddColumnGap.Fock r), E (x * y) = E x * y + x * E y) ∧\n    (∀ (m : ℕ) (i : Fin (2 * r)),\n        E (OpenSuperstringRowOddColumnGap.bos r m i) = (↑m + 1) • OpenSuperstringRowOddColumnGap.bos r m i) ∧\n      ∀ (m : ℕ) (i : Fin (2 * r)),\n        E (OpenSuperstringRowOddColumnGap.fer r m i) = (↑m + 1) • OpenSuperstringRowOddColumnGap.fer r m i",
+      "value_typed": "fun (r : ℕ) (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r) =>\n  (∀ (x y : OpenSuperstringRowOddColumnGap.Fock r),\n      (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) (x * y) =\n        (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) x * y +\n          x * (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) y) ∧\n    (∀ (m : ℕ) (i : Fin (2 * r)),\n        (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r)\n            (OpenSuperstringRowOddColumnGap.bos r m i) =\n          ((↑m : ℂ) + 1) • OpenSuperstringRowOddColumnGap.bos r m i) ∧\n      ∀ (m : ℕ) (i : Fin (2 * r)),\n        (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r)\n            (OpenSuperstringRowOddColumnGap.fer r m i) =\n          ((↑m : ℂ) + 1) • OpenSuperstringRowOddColumnGap.fer r m i"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.IsFirstLevel",
+      "type": "{α : Type u} → [Zero α] → [LT α] → ℕ → (ℕ → α) → ℕ → Prop",
+      "value": "fun {α : Type u} [Zero α] [LT α] (start : ℕ) (m : ℕ → α) (N0 : ℕ) => IsLeast {N : ℕ | start ≤ N ∧ 0 < m N} N0"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.IsMatrixAction",
+      "type": "(r : ℕ) →\n  Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ →\n    (OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r) → Prop",
+      "value": "fun (r : ℕ) (A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ)\n    (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r) =>\n  (∀ (x y : OpenSuperstringRowOddColumnGap.Fock r), E (x * y) = E x * y + x * E y) ∧\n    (∀ (m : ℕ) (i : Fin (2 * r)),\n        E (OpenSuperstringRowOddColumnGap.bos r m i) =\n          ∑ j : Fin (2 * r), A j i • OpenSuperstringRowOddColumnGap.bos r m j) ∧\n      ∀ (m : ℕ) (i : Fin (2 * r)),\n        E (OpenSuperstringRowOddColumnGap.fer r m i) =\n          ∑ j : Fin (2 * r), A j i • OpenSuperstringRowOddColumnGap.fer r m j",
+      "value_typed": "fun (r : ℕ) (A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ)\n    (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r) =>\n  (∀ (x y : OpenSuperstringRowOddColumnGap.Fock r),\n      (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) (x * y) =\n        (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) x * y +\n          x * (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) y) ∧\n    (∀ (m : ℕ) (i : Fin (2 * r)),\n        (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r)\n            (OpenSuperstringRowOddColumnGap.bos r m i) =\n          ∑ j : Fin (2 * r), A j i • OpenSuperstringRowOddColumnGap.bos r m j) ∧\n      ∀ (m : ℕ) (i : Fin (2 * r)),\n        (E : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r)\n            (OpenSuperstringRowOddColumnGap.fer r m i) =\n          ∑ j : Fin (2 * r), A j i • OpenSuperstringRowOddColumnGap.fer r m j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℂ"
+          ],
+          "name": "OpenSuperstringRowOddColumnGap.IsModeShift.eq_1",
+          "statement": "∀ (r : ℕ) (D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r), OpenSuperstringRowOddColumnGap.IsModeShift r D = ((∀ (x y : OpenSuperstringRowOddColumnGap.Fock r), (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) (x * y) = (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) x * y + x * (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) y) ∧ (∀ (m : ℕ) (i : Fin (2 * r)), (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) (OpenSuperstringRowOddColumnGap.bos r m i) = ((↑m : ℂ) + 1) • OpenSuperstringRowOddColumnGap.bos r (m + 1) i) ∧ ∀ (m : ℕ) (i : Fin (2 * r)), (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) (OpenSuperstringRowOddColumnGap.fer r m i) = ((↑m : ℂ) + 1) • OpenSuperstringRowOddColumnGap.fer r (m + 1) i)"
+        }
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.IsModeShift",
+      "type": "(r : ℕ) → (OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r) → Prop",
+      "value": "fun (r : ℕ) (D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r) =>\n  (∀ (x y : OpenSuperstringRowOddColumnGap.Fock r), D (x * y) = D x * y + x * D y) ∧\n    (∀ (m : ℕ) (i : Fin (2 * r)),\n        D (OpenSuperstringRowOddColumnGap.bos r m i) = (↑m + 1) • OpenSuperstringRowOddColumnGap.bos r (m + 1) i) ∧\n      ∀ (m : ℕ) (i : Fin (2 * r)),\n        D (OpenSuperstringRowOddColumnGap.fer r m i) = (↑m + 1) • OpenSuperstringRowOddColumnGap.fer r (m + 1) i",
+      "value_typed": "fun (r : ℕ) (D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r) =>\n  (∀ (x y : OpenSuperstringRowOddColumnGap.Fock r),\n      (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) (x * y) =\n        (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) x * y +\n          x * (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) y) ∧\n    (∀ (m : ℕ) (i : Fin (2 * r)),\n        (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r)\n            (OpenSuperstringRowOddColumnGap.bos r m i) =\n          ((↑m : ℂ) + 1) • OpenSuperstringRowOddColumnGap.bos r (m + 1) i) ∧\n      ∀ (m : ℕ) (i : Fin (2 * r)),\n        (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r)\n            (OpenSuperstringRowOddColumnGap.fer r m i) =\n          ((↑m : ℂ) + 1) • OpenSuperstringRowOddColumnGap.fer r (m + 1) i"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.IsRaising",
+      "type": "(r : ℕ) → Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ → Prop",
+      "value": "fun (r : ℕ) (A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ) =>\n  A.transpose * OpenSuperstringRowOddColumnGap.symplecticForm r + OpenSuperstringRowOddColumnGap.symplecticForm r * A =\n      0 ∧\n    ∀ (i j : Fin (2 * r)), A i j ≠ 0 → (if ↑i < r then ↑i else 3 * r - 1 - ↑i) < if ↑j < r then ↑j else 3 * r - 1 - ↑j",
+      "value_typed": "fun (r : ℕ) (A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ) =>\n  A.transpose * OpenSuperstringRowOddColumnGap.symplecticForm r + OpenSuperstringRowOddColumnGap.symplecticForm r * A =\n      0 ∧\n    ∀ (i j : Fin (2 * r)),\n      A i j ≠ 0 →\n        (if (↑i : ℕ) < r then (↑i : ℕ) else 3 * r - 1 - (↑i : ℕ)) <\n          if (↑j : ℕ) < r then (↑j : ℕ) else 3 * r - 1 - (↑j : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.Lstar",
+      "type": "(r : ℕ) → (Fin r → ℕ) → Finset ℕ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) =>\n  Finset.image (OpenSuperstringRowOddColumnGap.Lval r lam) {i : Fin r | lam = 0 → ↑i + 1 < r}",
+      "value_typed": "fun (r : ℕ) (lam : Fin r → ℕ) =>\n  Finset.image (OpenSuperstringRowOddColumnGap.Lval r lam) {i : Fin r | lam = 0 → (↑i : ℕ) + 1 < r}"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.Lval",
+      "type": "(r : ℕ) → (Fin r → ℕ) → Fin r → ℕ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (i : Fin r) => 2 * (lam i + (r - 1 - ↑i)) + 1",
+      "value_typed": "fun (r : ℕ) (lam : Fin r → ℕ) (i : Fin r) => 2 * (lam i + (r - 1 - (↑i : ℕ))) + 1"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.MNS",
+      "type": "(r : ℕ) → (Fin r → ℕ) → PowerSeries ℤ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) => PowerSeries.mk (OpenSuperstringRowOddColumnGap.cNS r lam)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.Ncount",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (r L M : ℕ) => if L + M ≤ 2 * r then 2 else if |↑L - ↑M| ≤ 2 * ↑r then 1 else 0",
+      "value_typed": "fun (r L M : ℕ) => if L + M ≤ 2 * r then 2 else if |(↑L : ℤ) - (↑M : ℤ)| ≤ 2 * (↑r : ℤ) then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.T",
+      "type": "ℕ → Type",
+      "value": "fun (r : ℕ) => AddMonoidAlgebra ℤ (Fin r → ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.ZNS",
+      "type": "(r : ℕ) → PowerSeries (OpenSuperstringRowOddColumnGap.T r)",
+      "value": "fun (r : ℕ) => OpenSuperstringRowOddColumnGap.infProd (OpenSuperstringRowOddColumnGap.nsFactor r)"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.ZR2",
+      "type": "(r : ℕ) → PowerSeries (OpenSuperstringRowOddColumnGap.T r)",
+      "value": "fun (r : ℕ) =>\n  PowerSeries.C (OpenSuperstringRowOddColumnGap.spinor r) *\n    OpenSuperstringRowOddColumnGap.infProd (OpenSuperstringRowOddColumnGap.rFactor r)",
+      "value_typed": "fun (r : ℕ) =>\n  (PowerSeries.C : OpenSuperstringRowOddColumnGap.T r → PowerSeries (OpenSuperstringRowOddColumnGap.T r))\n      (OpenSuperstringRowOddColumnGap.spinor r) *\n    OpenSuperstringRowOddColumnGap.infProd (OpenSuperstringRowOddColumnGap.rFactor r)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.alphaT",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ → ℤ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (m : ℕ) =>\n  ∑ i : Fin r,\n      (2 - ↑(OpenSuperstringRowOddColumnGap.Ncount r (OpenSuperstringRowOddColumnGap.Lval r lam i) (2 * m - 1))) -\n    if 2 * m - 1 ∈ OpenSuperstringRowOddColumnGap.Lstar r lam then 1 else 0",
+      "value_typed": "fun (r : ℕ) (lam : Fin r → ℕ) (m : ℕ) =>\n  ∑ i : Fin r,\n      (2 - (↑(OpenSuperstringRowOddColumnGap.Ncount r (OpenSuperstringRowOddColumnGap.Lval r lam i) (2 * m - 1)) : ℤ)) -\n    if 2 * m - 1 ∈ OpenSuperstringRowOddColumnGap.Lstar r lam then 1 else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.betaT",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ → ℤ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (k : ℕ) =>\n  2 * ↑r - ↑(OpenSuperstringRowOddColumnGap.Ccount r k) - ↑(OpenSuperstringRowOddColumnGap.Dminus r lam k) -\n      ↑(OpenSuperstringRowOddColumnGap.Dplus r lam k) -\n    if k ∈ OpenSuperstringRowOddColumnGap.Lstar r lam then 1 else 0",
+      "value_typed": "fun (r : ℕ) (lam : Fin r → ℕ) (k : ℕ) =>\n  2 * (↑r : ℤ) - (↑(OpenSuperstringRowOddColumnGap.Ccount r k) : ℤ) -\n        (↑(OpenSuperstringRowOddColumnGap.Dminus r lam k) : ℤ) -\n      (↑(OpenSuperstringRowOddColumnGap.Dplus r lam k) : ℤ) -\n    if k ∈ OpenSuperstringRowOddColumnGap.Lstar r lam then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.bos",
+      "type": "(r : ℕ) → ℕ → Fin (2 * r) → OpenSuperstringRowOddColumnGap.Fock r",
+      "value": "fun (r m : ℕ) (i : Fin (2 * r)) => MvPolynomial.X (m, i) ⊗ₜ[ℂ] 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.cNS",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ → ℤ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (n : ℕ) =>\n  OpenSuperstringRowOddColumnGap.mult r ((PowerSeries.coeff n) (OpenSuperstringRowOddColumnGap.ZNS r))\n    fun (i : Fin r) => 2 * ↑(lam i)",
+      "value_typed": "fun (r : ℕ) (lam : Fin r → ℕ) (n : ℕ) =>\n  OpenSuperstringRowOddColumnGap.mult r\n    ((PowerSeries.coeff n : PowerSeries (OpenSuperstringRowOddColumnGap.T r) → OpenSuperstringRowOddColumnGap.T r)\n      (OpenSuperstringRowOddColumnGap.ZNS r))\n    fun (i : Fin r) => 2 * (↑(lam i) : ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.cartanMatrix",
+      "type": "(r : ℕ) → (Fin r → ℂ) → Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ",
+      "value": "fun (r : ℕ) (t : Fin r → ℂ) (i j : Fin (2 * r)) =>\n  if i = j then ∑ a : Fin r, if ↑i = ↑a then t a else if ↑i = ↑a + r then -t a else 0 else 0",
+      "value_typed": "fun (r : ℕ) (t : Fin r → ℂ) (i j : Fin (2 * r)) =>\n  if i = j then ∑ a : Fin r, if (↑i : ℕ) = (↑a : ℕ) then t a else if (↑i : ℕ) = (↑a : ℕ) + r then -t a else 0 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.col",
+      "type": "(r : ℕ) → ℕ → Fin r → ℕ",
+      "value": "fun (r h : ℕ) => OpenSuperstringRowOddColumnGap.rect r 1 h"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.e",
+      "type": "{r : ℕ} → (Fin r → ℤ) → OpenSuperstringRowOddColumnGap.T r",
+      "value": "fun {r : ℕ} (w : Fin r → ℤ) => AddMonoidAlgebra.single w 1"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.fer",
+      "type": "(r : ℕ) → ℕ → Fin (2 * r) → OpenSuperstringRowOddColumnGap.Fock r",
+      "value": "fun (r m : ℕ) (i : Fin (2 * r)) => 1 ⊗ₜ[ℂ] (ExteriorAlgebra.ι ℂ) (Finsupp.single (m, i) 1)",
+      "value_typed": "fun (r m : ℕ) (i : Fin (2 * r)) =>\n  1 ⊗ₜ[ℂ]\n    (ExteriorAlgebra.ι ℂ : (ℕ × Fin (2 * r) →₀ ℂ) → ExteriorAlgebra ℂ (ℕ × Fin (2 * r) →₀ ℂ)) (Finsupp.single (m, i) 1)"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.gapSet",
+      "type": "{α : Type u} → [Zero α] → [LT α] → ℕ → (ℕ → α) → Set ℕ",
+      "value": "fun {α : Type u} [Zero α] [LT α] (start : ℕ) (m : ℕ → α) =>\n  {d : ℕ | ∃ (N0 : ℕ), OpenSuperstringRowOddColumnGap.IsFirstLevel start m N0 ∧ m (N0 + d) = 0}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.highestWeightSpace",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ → Submodule ℂ (OpenSuperstringRowOddColumnGap.Fock r)",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (N : ℕ) =>\n  ((⨅ (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r),\n        ⨅ (_ : OpenSuperstringRowOddColumnGap.IsDegree r E), Module.End.eigenspace E ↑N) ⊓\n      ⨅ (t : Fin r → ℂ),\n        ⨅ (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r),\n          ⨅ (_ : OpenSuperstringRowOddColumnGap.IsMatrixAction r (OpenSuperstringRowOddColumnGap.cartanMatrix r t) E),\n            Module.End.eigenspace E (∑ a : Fin r, t a * ↑(lam a))) ⊓\n    ⨅ (A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ),\n      ⨅ (_ : OpenSuperstringRowOddColumnGap.IsRaising r A),\n        ⨅ (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r),\n          ⨅ (_ : OpenSuperstringRowOddColumnGap.IsMatrixAction r A E), E.ker",
+      "value_typed": "fun (r : ℕ) (lam : Fin r → ℕ) (N : ℕ) =>\n  ((⨅ (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r),\n        ⨅ (_ : OpenSuperstringRowOddColumnGap.IsDegree r E), Module.End.eigenspace E (↑N : ℂ)) ⊓\n      ⨅ (t : Fin r → ℂ),\n        ⨅ (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r),\n          ⨅ (_ : OpenSuperstringRowOddColumnGap.IsMatrixAction r (OpenSuperstringRowOddColumnGap.cartanMatrix r t) E),\n            Module.End.eigenspace E (∑ a : Fin r, t a * (↑(lam a) : ℂ))) ⊓\n    ⨅ (A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ),\n      ⨅ (_ : OpenSuperstringRowOddColumnGap.IsRaising r A),\n        ⨅ (E : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r),\n          ⨅ (_ : OpenSuperstringRowOddColumnGap.IsMatrixAction r A E), E.ker"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.infProd",
+      "type": "{R : Type u} → [CommRing R] → (ℕ → PowerSeries R) → PowerSeries R",
+      "value": "fun {R : Type u} [CommRing R] (f : ℕ → PowerSeries R) =>\n  PowerSeries.mk fun (n : ℕ) => (PowerSeries.coeff n) (∏ m ∈ Finset.Icc 1 n, f m)",
+      "value_typed": "fun {R : Type u} [CommRing R] (f : ℕ → PowerSeries R) =>\n  PowerSeries.mk fun (n : ℕ) => (PowerSeries.coeff n : PowerSeries R → R) (∏ m ∈ Finset.Icc 1 n, f m)"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.inv1",
+      "type": "{R : Type u} → [CommRing R] → PowerSeries R → PowerSeries R",
+      "value": "fun {R : Type u} [CommRing R] (f : PowerSeries R) => f.invOfUnit 1"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.leadExp",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) => ∑ i : Fin r, ∑ j ∈ Finset.range (lam i), if j ≤ ↑i then 2 * j + 1 else 2 * (↑i + 1)",
+      "value_typed": "fun (r : ℕ) (lam : Fin r → ℕ) =>\n  ∑ i : Fin r, ∑ j ∈ Finset.range (lam i), if j ≤ (↑i : ℕ) then 2 * j + 1 else 2 * ((↑i : ℕ) + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.mNS",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ → ℤ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (N : ℕ) => OpenSuperstringRowOddColumnGap.cNS r lam (2 * N + 1)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.mR",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ → ℚ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (N : ℕ) => ↑(OpenSuperstringRowOddColumnGap.mR2 r lam N) / 2",
+      "value_typed": "fun (r : ℕ) (lam : Fin r → ℕ) (N : ℕ) => (↑(OpenSuperstringRowOddColumnGap.mR2 r lam N) : ℚ) / 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.mR2",
+      "type": "(r : ℕ) → (Fin r → ℕ) → ℕ → ℤ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) (N : ℕ) =>\n  OpenSuperstringRowOddColumnGap.mult r ((PowerSeries.coeff N) (OpenSuperstringRowOddColumnGap.ZR2 r))\n    fun (i : Fin r) => 2 * ↑(lam i) + 1",
+      "value_typed": "fun (r : ℕ) (lam : Fin r → ℕ) (N : ℕ) =>\n  OpenSuperstringRowOddColumnGap.mult r\n    ((PowerSeries.coeff N : PowerSeries (OpenSuperstringRowOddColumnGap.T r) → OpenSuperstringRowOddColumnGap.T r)\n      (OpenSuperstringRowOddColumnGap.ZR2 r))\n    fun (i : Fin r) => 2 * (↑(lam i) : ℤ) + 1"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.mult",
+      "type": "(r : ℕ) → OpenSuperstringRowOddColumnGap.T r → (Fin r → ℤ) → ℤ",
+      "value": "fun (r : ℕ) (H : OpenSuperstringRowOddColumnGap.T r) (μ : Fin r → ℤ) =>\n  (H * OpenSuperstringRowOddColumnGap.weylDen r).coeff μ",
+      "value_typed": "fun (r : ℕ) (H : OpenSuperstringRowOddColumnGap.T r) (μ : Fin r → ℤ) =>\n  ((H * OpenSuperstringRowOddColumnGap.weylDen r).coeff : (Fin r → ℤ) → ℤ) μ"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.nsFactor",
+      "type": "(r : ℕ) → ℕ → PowerSeries (OpenSuperstringRowOddColumnGap.T r)",
+      "value": "fun (r m : ℕ) =>\n  (1 - PowerSeries.X ^ (2 * m)) *\n      OpenSuperstringRowOddColumnGap.inv1 (OpenSuperstringRowOddColumnGap.vdet r (2 * m) (-1)) *\n    (OpenSuperstringRowOddColumnGap.vdet r (2 * m - 1) 1 *\n      OpenSuperstringRowOddColumnGap.inv1 (1 + PowerSeries.X ^ (2 * m - 1)))"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.nsProduct",
+      "type": "(r : ℕ) → (Fin r → ℕ) → PowerSeries ℤ",
+      "value": "fun (r : ℕ) (lam : Fin r → ℕ) =>\n  (OpenSuperstringRowOddColumnGap.infProd fun (m : ℕ) =>\n      (1 + PowerSeries.X ^ (2 * m - 1)) ^ (OpenSuperstringRowOddColumnGap.alphaT r lam m).toNat) *\n    OpenSuperstringRowOddColumnGap.inv1\n      (OpenSuperstringRowOddColumnGap.infProd fun (k : ℕ) =>\n        (1 - PowerSeries.X ^ (2 * k)) ^ (OpenSuperstringRowOddColumnGap.betaT r lam k).toNat)"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.numParts",
+      "type": "{r : ℕ} → (Fin r → ℕ) → ℕ",
+      "value": "fun {r : ℕ} (lam : Fin r → ℕ) => ((Finset.image lam Finset.univ).erase 0).card"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.rFactor",
+      "type": "(r : ℕ) → ℕ → PowerSeries (OpenSuperstringRowOddColumnGap.T r)",
+      "value": "fun (r m : ℕ) =>\n  (1 - PowerSeries.X ^ m) * OpenSuperstringRowOddColumnGap.inv1 (1 + PowerSeries.X ^ m) *\n    (OpenSuperstringRowOddColumnGap.vdet r m 1 *\n      OpenSuperstringRowOddColumnGap.inv1 (OpenSuperstringRowOddColumnGap.vdet r m (-1)))"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.rect",
+      "type": "(r : ℕ) → ℕ → ℕ → Fin r → ℕ",
+      "value": "fun (r k h : ℕ) (i : Fin r) => if ↑i < h then k else 0",
+      "value_typed": "fun (r k h : ℕ) (i : Fin r) => if (↑i : ℕ) < h then k else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.rho2",
+      "type": "(r : ℕ) → Fin r → ℤ",
+      "value": "fun (r : ℕ) (i : Fin r) => 2 * (↑r - 1 - ↑↑i) + 1",
+      "value_typed": "fun (r : ℕ) (i : Fin r) => 2 * ((↑r : ℤ) - 1 - (↑(↑i : ℕ) : ℤ)) + 1"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.row",
+      "type": "(r : ℕ) → ℕ → Fin r → ℕ",
+      "value": "fun (r k : ℕ) => OpenSuperstringRowOddColumnGap.rect r k 1"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.spinor",
+      "type": "(r : ℕ) → OpenSuperstringRowOddColumnGap.T r",
+      "value": "fun (r : ℕ) =>\n  ∏ i : Fin r, (OpenSuperstringRowOddColumnGap.e (Pi.single i 1) + OpenSuperstringRowOddColumnGap.e (Pi.single i (-1)))"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.symplecticForm",
+      "type": "(r : ℕ) → Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ",
+      "value": "fun (r : ℕ) (i j : Fin (2 * r)) => if ↑i + r = ↑j then 1 else if ↑j + r = ↑i then -1 else 0",
+      "value_typed": "fun (r : ℕ) (i j : Fin (2 * r)) => if (↑i : ℕ) + r = (↑j : ℕ) then 1 else if (↑j : ℕ) + r = (↑i : ℕ) then -1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.vdet",
+      "type": "(r : ℕ) → ℕ → ℤ → PowerSeries (OpenSuperstringRowOddColumnGap.T r)",
+      "value": "fun (r k : ℕ) (c : ℤ) =>\n  ∏ w : Option (Fin r × Bool),\n    (1 + (PowerSeries.monomial k) (c • OpenSuperstringRowOddColumnGap.e (OpenSuperstringRowOddColumnGap.vw r w)))",
+      "value_typed": "fun (r k : ℕ) (c : ℤ) =>\n  ∏ w : Option (Fin r × Bool),\n    (1 +\n      (PowerSeries.monomial k : OpenSuperstringRowOddColumnGap.T r → PowerSeries (OpenSuperstringRowOddColumnGap.T r))\n        (c • OpenSuperstringRowOddColumnGap.e (OpenSuperstringRowOddColumnGap.vw r w)))"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.vw",
+      "type": "(r : ℕ) → Option (Fin r × Bool) → Fin r → ℤ",
+      "value": "fun (r : ℕ) (x : Option (Fin r × Bool)) =>\n  match (motive := Option (Fin r × Bool) → Fin r → ℤ) x with\n  | none => 0\n  | some (i, true) => Pi.single i 2\n  | some (i, false) => Pi.single i (-2)"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.weylDen",
+      "type": "(r : ℕ) → OpenSuperstringRowOddColumnGap.T r",
+      "value": "fun (r : ℕ) =>\n  (∏ i : Fin r, (1 - OpenSuperstringRowOddColumnGap.e (Pi.single i (-2)))) *\n    ∏ i : Fin r,\n      ∏ j : Fin r with i < j,\n        (1 - OpenSuperstringRowOddColumnGap.e (Pi.single i (-2) + Pi.single j 2)) *\n          (1 - OpenSuperstringRowOddColumnGap.e (Pi.single i (-2) + Pi.single j (-2)))"
+    },
+    {
+      "kind": "def",
+      "name": "OpenSuperstringRowOddColumnGap.weylNum",
+      "type": "(r : ℕ) → (Fin r → ℤ) → OpenSuperstringRowOddColumnGap.T r",
+      "value": "fun (r : ℕ) (μ : Fin r → ℤ) =>\n  ∑ σ : Equiv.Perm (Fin r),\n    ∑ s : Fin r → ℤˣ,\n      ↑(Equiv.Perm.sign σ * ∏ i : Fin r, s i) •\n        OpenSuperstringRowOddColumnGap.e fun (i : Fin r) =>\n          ↑(s i) * (μ (σ i) + OpenSuperstringRowOddColumnGap.rho2 r (σ i)) - OpenSuperstringRowOddColumnGap.rho2 r i",
+      "value_typed": "fun (r : ℕ) (μ : Fin r → ℤ) =>\n  ∑ σ : Equiv.Perm (Fin r),\n    ∑ s : Fin r → ℤˣ,\n      (↑((Equiv.Perm.sign : Equiv.Perm (Fin r) → ℤˣ) σ * ∏ i : Fin r, s i) : ℤ) •\n        OpenSuperstringRowOddColumnGap.e fun (i : Fin r) =>\n          (↑(s i) : ℤ) * (μ ((σ : Fin r → Fin r) i) + OpenSuperstringRowOddColumnGap.rho2 r ((σ : Fin r → Fin r) i)) -\n            OpenSuperstringRowOddColumnGap.rho2 r i"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.Ccount",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.Ccount",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.IsRaising",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.Lval",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.alphaT",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.highestWeightSpace",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.mR",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.nsFactor",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.nsProduct",
+      "details": [
+        "HSub.hSub at Nat",
+        "Int.toNat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.ns_scalar_factorization",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.ns_scalar_factorization",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.partial_products_stable",
+      "details": [
+        "HSub.hSub at Nat",
+        "Int.toNat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.ramond_growth_by_derivation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OpenSuperstringRowOddColumnGap.character_expansion",
+      "statement": "∀ (r : ℕ), OpenSuperstringRowOddColumnGap.weylNum r 0 = OpenSuperstringRowOddColumnGap.weylDen r ∧ (∀ (μ ν : Fin r → ℤ), Antitone μ → Antitone ν → 0 ≤ μ → 0 ≤ ν → (OpenSuperstringRowOddColumnGap.weylNum r μ).coeff ν = if μ = ν then 1 else 0) ∧ (∀ (n : ℕ), ∃ (S : Finset (Fin r → ℕ)), (∀ lam ∈ S, Antitone lam) ∧ (∀ (lam : Fin r → ℕ), Antitone lam → lam ∉ S → OpenSuperstringRowOddColumnGap.cNS r lam n = 0) ∧ (PowerSeries.coeff n) (OpenSuperstringRowOddColumnGap.ZNS r) * OpenSuperstringRowOddColumnGap.weylDen r = ∑ lam ∈ S, OpenSuperstringRowOddColumnGap.cNS r lam n • OpenSuperstringRowOddColumnGap.weylNum r fun (i : Fin r) => 2 * ↑(lam i)) ∧ ∀ (N : ℕ), ∃ (S : Finset (Fin r → ℕ)), (∀ lam ∈ S, Antitone lam) ∧ (∀ (lam : Fin r → ℕ), Antitone lam → lam ∉ S → OpenSuperstringRowOddColumnGap.mR2 r lam N = 0) ∧ (PowerSeries.coeff N) (OpenSuperstringRowOddColumnGap.ZR2 r) * OpenSuperstringRowOddColumnGap.weylDen r = ∑ lam ∈ S, OpenSuperstringRowOddColumnGap.mR2 r lam N • OpenSuperstringRowOddColumnGap.weylNum r fun (i : Fin r) => 2 * ↑(lam i) + 1",
+      "statement_sha256": "8e442d6749dab787bcfd09128d51054e87b4b4d4071961371f780906ba08a509",
+      "statement_typed": "∀ (r : ℕ), OpenSuperstringRowOddColumnGap.weylNum r 0 = OpenSuperstringRowOddColumnGap.weylDen r ∧ (∀ (μ ν : Fin r → ℤ), Antitone μ → Antitone ν → 0 ≤ μ → 0 ≤ ν → ((OpenSuperstringRowOddColumnGap.weylNum r μ).coeff : (Fin r → ℤ) → ℤ) ν = if μ = ν then 1 else 0) ∧ (∀ (n : ℕ), ∃ (S : Finset (Fin r → ℕ)), (∀ lam ∈ S, Antitone lam) ∧ (∀ (lam : Fin r → ℕ), Antitone lam → lam ∉ S → OpenSuperstringRowOddColumnGap.cNS r lam n = 0) ∧ (PowerSeries.coeff n : PowerSeries (OpenSuperstringRowOddColumnGap.T r) → OpenSuperstringRowOddColumnGap.T r) (OpenSuperstringRowOddColumnGap.ZNS r) * OpenSuperstringRowOddColumnGap.weylDen r = ∑ lam ∈ S, OpenSuperstringRowOddColumnGap.cNS r lam n • OpenSuperstringRowOddColumnGap.weylNum r fun (i : Fin r) => 2 * (↑(lam i) : ℤ)) ∧ ∀ (N : ℕ), ∃ (S : Finset (Fin r → ℕ)), (∀ lam ∈ S, Antitone lam) ∧ (∀ (lam : Fin r → ℕ), Antitone lam → lam ∉ S → OpenSuperstringRowOddColumnGap.mR2 r lam N = 0) ∧ (PowerSeries.coeff N : PowerSeries (OpenSuperstringRowOddColumnGap.T r) → OpenSuperstringRowOddColumnGap.T r) (OpenSuperstringRowOddColumnGap.ZR2 r) * OpenSuperstringRowOddColumnGap.weylDen r = ∑ lam ∈ S, OpenSuperstringRowOddColumnGap.mR2 r lam N • OpenSuperstringRowOddColumnGap.weylNum r fun (i : Fin r) => 2 * (↑(lam i) : ℤ) + 1"
+    },
+    {
+      "name": "OpenSuperstringRowOddColumnGap.critical_dimension_law",
+      "statement": "∀ (lam : Fin 4 → ℕ), Antitone lam → (OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS 4 lam) = ∅ ∨ OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS 4 lam) = {1}) ∧ (OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS 4 lam) = {1} ↔ (∃ (k : ℕ), 1 ≤ k ∧ lam = OpenSuperstringRowOddColumnGap.row 4 k) ∨ lam = OpenSuperstringRowOddColumnGap.col 4 3) ∧ (OpenSuperstringRowOddColumnGap.IsFirstLevel 0 (OpenSuperstringRowOddColumnGap.mNS 4 (OpenSuperstringRowOddColumnGap.col 4 3)) 1 ∧ OpenSuperstringRowOddColumnGap.mNS 4 (OpenSuperstringRowOddColumnGap.col 4 3) 2 = 0 ∧ ∀ (N : ℕ), 3 ≤ N → 0 < OpenSuperstringRowOddColumnGap.mNS 4 (OpenSuperstringRowOddColumnGap.col 4 3) N) ∧ (OpenSuperstringRowOddColumnGap.IsFirstLevel 0 (OpenSuperstringRowOddColumnGap.mNS 4 0) 3 ∧ OpenSuperstringRowOddColumnGap.mNS 4 0 3 = 1 ∧ OpenSuperstringRowOddColumnGap.mNS 4 0 4 = 1 ∧ OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS 4 0) = ∅) ∧ (∀ (N : ℕ), 1 ≤ N → OpenSuperstringRowOddColumnGap.mR 4 lam N ≤ OpenSuperstringRowOddColumnGap.mR 4 lam (N + 1)) ∧ OpenSuperstringRowOddColumnGap.gapSet 1 (OpenSuperstringRowOddColumnGap.mR 4 lam) = ∅",
+      "statement_sha256": "31c0ee759be0468f88061fd88df9f2b2178a062ba56e732ff3280d436400ec34"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OpenSuperstringRowOddColumnGap.ns_factorization",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∀ (lam : Fin r → ℕ), Antitone lam → lam ≠ 0 → (∀ (m : ℕ), 1 ≤ m → 0 ≤ OpenSuperstringRowOddColumnGap.alphaT r lam m) ∧ (∀ (k : ℕ), 1 ≤ k → 0 ≤ OpenSuperstringRowOddColumnGap.betaT r lam k) ∧ OpenSuperstringRowOddColumnGap.MNS r lam = PowerSeries.X ^ OpenSuperstringRowOddColumnGap.leadExp r lam * OpenSuperstringRowOddColumnGap.nsProduct r lam ∧ OpenSuperstringRowOddColumnGap.betaT r lam 1 = ↑(OpenSuperstringRowOddColumnGap.numParts lam) - 1 ∧ 1 ≤ OpenSuperstringRowOddColumnGap.betaT r lam 2",
+      "statement_sha256": "c5fde506ef47d787962a2ada3b9e2da81ef65483a82fe46bfc3614ef6be452d9",
+      "statement_typed": "∀ (r : ℕ), 1 ≤ r → ∀ (lam : Fin r → ℕ), Antitone lam → lam ≠ 0 → (∀ (m : ℕ), 1 ≤ m → 0 ≤ OpenSuperstringRowOddColumnGap.alphaT r lam m) ∧ (∀ (k : ℕ), 1 ≤ k → 0 ≤ OpenSuperstringRowOddColumnGap.betaT r lam k) ∧ OpenSuperstringRowOddColumnGap.MNS r lam = PowerSeries.X ^ OpenSuperstringRowOddColumnGap.leadExp r lam * OpenSuperstringRowOddColumnGap.nsProduct r lam ∧ OpenSuperstringRowOddColumnGap.betaT r lam 1 = (↑(OpenSuperstringRowOddColumnGap.numParts lam) : ℤ) - 1 ∧ 1 ≤ OpenSuperstringRowOddColumnGap.betaT r lam 2"
+    },
+    {
+      "name": "OpenSuperstringRowOddColumnGap.ns_gap_classification",
+      "statement": "∀ (r : ℕ), 1 ≤ r → (∀ (lam : Fin r → ℕ), Antitone lam → lam = 0 ∨ (∃ (k : ℕ) (h : ℕ), 1 ≤ k ∧ 1 ≤ h ∧ h ≤ r ∧ lam = OpenSuperstringRowOddColumnGap.rect r k h) ∨ 2 ≤ OpenSuperstringRowOddColumnGap.numParts lam) ∧ OpenSuperstringRowOddColumnGap.IsFirstLevel 0 (OpenSuperstringRowOddColumnGap.mNS r 0) (min r 3) ∧ (OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r 0) = if r = 2 ∨ r = 4 then ∅ else {1}) ∧ (2 ≤ r → ∀ (k : ℕ), 1 ≤ k → OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r (OpenSuperstringRowOddColumnGap.row r k)) = {1}) ∧ (r = 1 → OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r (OpenSuperstringRowOddColumnGap.row r 1)) = {1} ∧ ∀ (k : ℕ), 2 ≤ k → OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r (OpenSuperstringRowOddColumnGap.row r k)) = ∅) ∧ (∀ (h : ℕ), 2 ≤ h → h ≤ r → (Odd h → OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r (OpenSuperstringRowOddColumnGap.col r h)) = {1}) ∧ (Even h → OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r (OpenSuperstringRowOddColumnGap.col r h)) = ∅)) ∧ (∀ (k h : ℕ), 2 ≤ k → 2 ≤ h → h ≤ r → OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r (OpenSuperstringRowOddColumnGap.rect r k h)) = ∅) ∧ ∀ (lam : Fin r → ℕ), Antitone lam → 2 ≤ OpenSuperstringRowOddColumnGap.numParts lam → OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r lam) = ∅",
+      "statement_sha256": "583c0e69266e07e5c2a219641ef177f616b475632904aba755fd898cde573543"
+    },
+    {
+      "name": "OpenSuperstringRowOddColumnGap.ns_growth",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∀ (lam : Fin r → ℕ), Antitone lam → (2 ≤ OpenSuperstringRowOddColumnGap.numParts lam → ∀ (N : ℕ), OpenSuperstringRowOddColumnGap.mNS r lam N ≤ OpenSuperstringRowOddColumnGap.mNS r lam (N + 1)) ∧ (lam ≠ 0 → ∀ (N : ℕ), OpenSuperstringRowOddColumnGap.mNS r lam N ≤ OpenSuperstringRowOddColumnGap.mNS r lam (N + 2))",
+      "statement_sha256": "1ed67d30a4d224d7fceec5da99218a561da0fbb29cc630113e5ce6aeaa49c131"
+    },
+    {
+      "name": "OpenSuperstringRowOddColumnGap.ns_massless_level",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∀ (lam : Fin r → ℕ), Antitone lam → (OpenSuperstringRowOddColumnGap.mNS r lam 0 = if lam = 0 then -1 else if lam = OpenSuperstringRowOddColumnGap.row r 1 then 1 else 0) ∧ (lam = OpenSuperstringRowOddColumnGap.row r 1 → OpenSuperstringRowOddColumnGap.IsFirstLevel 1 (OpenSuperstringRowOddColumnGap.mNS r lam) 2 ∧ OpenSuperstringRowOddColumnGap.gapSet 1 (OpenSuperstringRowOddColumnGap.mNS r lam) = ∅) ∧ (lam ≠ OpenSuperstringRowOddColumnGap.row r 1 → (∀ (N0 : ℕ), OpenSuperstringRowOddColumnGap.IsFirstLevel 1 (OpenSuperstringRowOddColumnGap.mNS r lam) N0 ↔ OpenSuperstringRowOddColumnGap.IsFirstLevel 0 (OpenSuperstringRowOddColumnGap.mNS r lam) N0) ∧ OpenSuperstringRowOddColumnGap.gapSet 1 (OpenSuperstringRowOddColumnGap.mNS r lam) = OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r lam))",
+      "statement_sha256": "4ee0fa4109a346a39a1d650bc39f884443e51ff610363d3a3b18a55921b84781"
+    },
+    {
+      "name": "OpenSuperstringRowOddColumnGap.ns_nonneg",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∀ (lam : Fin r → ℕ), Antitone lam → (∀ (n : ℕ), 2 ≤ n → 0 ≤ OpenSuperstringRowOddColumnGap.cNS r lam n) ∧ (lam ≠ 0 → ∀ (n : ℕ), 0 ≤ OpenSuperstringRowOddColumnGap.cNS r lam n) ∧ ∀ (N : ℕ), 1 ≤ N → 0 ≤ OpenSuperstringRowOddColumnGap.mNS r lam N",
+      "statement_sha256": "6e9282f3bf4c99e76474b63eeecef377bbc00fc54cefd2a5851d133ff7ae60df"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "OpenSuperstringRowOddColumnGap.ns_scalar_factorization",
+      "statement": "∀ (r : ℕ), 1 ≤ r → OpenSuperstringRowOddColumnGap.MNS r 0 = (1 - PowerSeries.X) * OpenSuperstringRowOddColumnGap.nsProduct r 0 ∧ (∀ (m : ℕ), 1 ≤ m → 0 ≤ OpenSuperstringRowOddColumnGap.alphaT r 0 m) ∧ (∀ (k : ℕ), 1 ≤ k → 0 ≤ OpenSuperstringRowOddColumnGap.betaT r 0 k) ∧ OpenSuperstringRowOddColumnGap.alphaT r 0 1 = 0 ∧ (∀ (m : ℕ), 2 ≤ m → m ≤ r → OpenSuperstringRowOddColumnGap.alphaT r 0 m = ↑m - 2) ∧ (∀ (m : ℕ), r + 1 ≤ m → OpenSuperstringRowOddColumnGap.alphaT r 0 m = min (2 * ↑r) (↑m - 1)) ∧ OpenSuperstringRowOddColumnGap.betaT r 0 1 = 0 ∧ (∀ (k : ℕ), 2 ≤ k → k ≤ r → OpenSuperstringRowOddColumnGap.betaT r 0 k = 2 * ↑(k / 2) - 1) ∧ (∀ (k : ℕ), 2 ≤ k → r + 1 ≤ k → k ≤ 2 * r - 1 → OpenSuperstringRowOddColumnGap.betaT r 0 k = 2 * ↑(k / 2)) ∧ (∀ (k : ℕ), 2 * r ≤ k → OpenSuperstringRowOddColumnGap.betaT r 0 k = 2 * ↑r) ∧ ∀ (k : ℕ), 2 ≤ k → OpenSuperstringRowOddColumnGap.alphaT r 0 k ≤ OpenSuperstringRowOddColumnGap.betaT r 0 k ∧ OpenSuperstringRowOddColumnGap.betaT r 0 k ≤ OpenSuperstringRowOddColumnGap.alphaT r 0 (k + 1)",
+      "statement_sha256": "2af96efdc1fae082eb3e37dbbc744e50f117da86e322b102fa359ae6edba8e6e",
+      "statement_typed": "∀ (r : ℕ), 1 ≤ r → OpenSuperstringRowOddColumnGap.MNS r 0 = (1 - PowerSeries.X) * OpenSuperstringRowOddColumnGap.nsProduct r 0 ∧ (∀ (m : ℕ), 1 ≤ m → 0 ≤ OpenSuperstringRowOddColumnGap.alphaT r 0 m) ∧ (∀ (k : ℕ), 1 ≤ k → 0 ≤ OpenSuperstringRowOddColumnGap.betaT r 0 k) ∧ OpenSuperstringRowOddColumnGap.alphaT r 0 1 = 0 ∧ (∀ (m : ℕ), 2 ≤ m → m ≤ r → OpenSuperstringRowOddColumnGap.alphaT r 0 m = (↑m : ℤ) - 2) ∧ (∀ (m : ℕ), r + 1 ≤ m → OpenSuperstringRowOddColumnGap.alphaT r 0 m = min (2 * (↑r : ℤ)) ((↑m : ℤ) - 1)) ∧ OpenSuperstringRowOddColumnGap.betaT r 0 1 = 0 ∧ (∀ (k : ℕ), 2 ≤ k → k ≤ r → OpenSuperstringRowOddColumnGap.betaT r 0 k = 2 * (↑(k / 2) : ℤ) - 1) ∧ (∀ (k : ℕ), 2 ≤ k → r + 1 ≤ k → k ≤ 2 * r - 1 → OpenSuperstringRowOddColumnGap.betaT r 0 k = 2 * (↑(k / 2) : ℤ)) ∧ (∀ (k : ℕ), 2 * r ≤ k → OpenSuperstringRowOddColumnGap.betaT r 0 k = 2 * (↑r : ℤ)) ∧ ∀ (k : ℕ), 2 ≤ k → OpenSuperstringRowOddColumnGap.alphaT r 0 k ≤ OpenSuperstringRowOddColumnGap.betaT r 0 k ∧ OpenSuperstringRowOddColumnGap.betaT r 0 k ≤ OpenSuperstringRowOddColumnGap.alphaT r 0 (k + 1)"
+    },
+    {
+      "name": "OpenSuperstringRowOddColumnGap.ns_scalar_levels",
+      "statement": "∀ (r : ℕ), 1 ≤ r → OpenSuperstringRowOddColumnGap.cNS r 0 0 = 1 ∧ OpenSuperstringRowOddColumnGap.cNS r 0 1 = -1 ∧ (∀ (n : ℕ), 2 ≤ n → 0 ≤ OpenSuperstringRowOddColumnGap.cNS r 0 n) ∧ (r = 1 → OpenSuperstringRowOddColumnGap.mNS r 0 1 = 1 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 2 = 0 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 3 = 2 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 4 = 1) ∧ (r = 2 → OpenSuperstringRowOddColumnGap.mNS r 0 1 = 0 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 2 = 1 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 3 = 1 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 4 = 1) ∧ (r = 3 → OpenSuperstringRowOddColumnGap.mNS r 0 1 = 0 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 2 = 0 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 3 = 2 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 4 = 0) ∧ (r = 4 → OpenSuperstringRowOddColumnGap.mNS r 0 1 = 0 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 2 = 0 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 3 = 1 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 4 = 1) ∧ (5 ≤ r → OpenSuperstringRowOddColumnGap.mNS r 0 1 = 0 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 2 = 0 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 3 = 1 ∧ OpenSuperstringRowOddColumnGap.mNS r 0 4 = 0) ∧ ∀ (N : ℕ), 5 ≤ N → 1 ≤ OpenSuperstringRowOddColumnGap.mNS r 0 N",
+      "statement_sha256": "01add4fd44553d51fae8127b382af4e286bb817115ea3798e1e03e19e0fa64fe"
+    },
+    {
+      "name": "OpenSuperstringRowOddColumnGap.open_superstring_gap_law",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∀ (lam : Fin r → ℕ), Antitone lam → (∃ (N : ℕ), 0 < OpenSuperstringRowOddColumnGap.mNS r lam N) ∧ (OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r lam) = ∅ ∨ OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r lam) = {1}) ∧ (OpenSuperstringRowOddColumnGap.gapSet 0 (OpenSuperstringRowOddColumnGap.mNS r lam) = {1} ↔ (∃ (k : ℕ), 1 ≤ k ∧ (r = 1 → k = 1) ∧ lam = OpenSuperstringRowOddColumnGap.row r k) ∨ (∃ (h : ℕ), Odd h ∧ 3 ≤ h ∧ h ≤ r ∧ lam = OpenSuperstringRowOddColumnGap.col r h) ∨ lam = 0 ∧ r ≠ 2 ∧ r ≠ 4) ∧ (∃ (N : ℕ), 1 ≤ N ∧ 0 < OpenSuperstringRowOddColumnGap.mR r lam N) ∧ (∀ (N : ℕ), 1 ≤ N → OpenSuperstringRowOddColumnGap.mR r lam N ≤ OpenSuperstringRowOddColumnGap.mR r lam (N + 1)) ∧ OpenSuperstringRowOddColumnGap.gapSet 1 (OpenSuperstringRowOddColumnGap.mR r lam) = ∅",
+      "statement_sha256": "61ee73215f1d6f40bec861d05466dea45f73641f17ad444ab3da153a6971acd5"
+    },
+    {
+      "name": "OpenSuperstringRowOddColumnGap.partial_products_stable",
+      "statement": "∀ (r : ℕ) (lam : Fin r → ℕ) (n K : ℕ), n ≤ K → (PowerSeries.coeff n) (∏ m ∈ Finset.Icc 1 K, OpenSuperstringRowOddColumnGap.nsFactor r m) = (PowerSeries.coeff n) (OpenSuperstringRowOddColumnGap.ZNS r) ∧ (PowerSeries.coeff n) (PowerSeries.C (OpenSuperstringRowOddColumnGap.spinor r) * ∏ m ∈ Finset.Icc 1 K, OpenSuperstringRowOddColumnGap.rFactor r m) = (PowerSeries.coeff n) (OpenSuperstringRowOddColumnGap.ZR2 r) ∧ (PowerSeries.coeff n) (∏ m ∈ Finset.Icc 1 K, (1 + PowerSeries.X ^ (2 * m - 1)) ^ (OpenSuperstringRowOddColumnGap.alphaT r lam m).toNat) = (PowerSeries.coeff n) (OpenSuperstringRowOddColumnGap.infProd fun (m : ℕ) => (1 + PowerSeries.X ^ (2 * m - 1)) ^ (OpenSuperstringRowOddColumnGap.alphaT r lam m).toNat) ∧ (PowerSeries.coeff n) (∏ k ∈ Finset.Icc 1 K, (1 - PowerSeries.X ^ (2 * k)) ^ (OpenSuperstringRowOddColumnGap.betaT r lam k).toNat) = (PowerSeries.coeff n) (OpenSuperstringRowOddColumnGap.infProd fun (k : ℕ) => (1 - PowerSeries.X ^ (2 * k)) ^ (OpenSuperstringRowOddColumnGap.betaT r lam k).toNat)",
+      "statement_sha256": "263f33c0e4e4f3c4b4d8d1017112ab913a0907c64b8f1bce9899473dc4ea6b29",
+      "statement_typed": "∀ (r : ℕ) (lam : Fin r → ℕ) (n K : ℕ), n ≤ K → (PowerSeries.coeff n : PowerSeries (OpenSuperstringRowOddColumnGap.T r) → OpenSuperstringRowOddColumnGap.T r) (∏ m ∈ Finset.Icc 1 K, OpenSuperstringRowOddColumnGap.nsFactor r m) = (PowerSeries.coeff n : PowerSeries (OpenSuperstringRowOddColumnGap.T r) → OpenSuperstringRowOddColumnGap.T r) (OpenSuperstringRowOddColumnGap.ZNS r) ∧ (PowerSeries.coeff n : PowerSeries (OpenSuperstringRowOddColumnGap.T r) → OpenSuperstringRowOddColumnGap.T r) ((PowerSeries.C : OpenSuperstringRowOddColumnGap.T r → PowerSeries (OpenSuperstringRowOddColumnGap.T r)) (OpenSuperstringRowOddColumnGap.spinor r) * ∏ m ∈ Finset.Icc 1 K, OpenSuperstringRowOddColumnGap.rFactor r m) = (PowerSeries.coeff n : PowerSeries (OpenSuperstringRowOddColumnGap.T r) → OpenSuperstringRowOddColumnGap.T r) (OpenSuperstringRowOddColumnGap.ZR2 r) ∧ (PowerSeries.coeff n : PowerSeries ℤ → ℤ) (∏ m ∈ Finset.Icc 1 K, (1 + PowerSeries.X ^ (2 * m - 1)) ^ (OpenSuperstringRowOddColumnGap.alphaT r lam m).toNat) = (PowerSeries.coeff n : PowerSeries ℤ → ℤ) (OpenSuperstringRowOddColumnGap.infProd fun (m : ℕ) => (1 + PowerSeries.X ^ (2 * m - 1)) ^ (OpenSuperstringRowOddColumnGap.alphaT r lam m).toNat) ∧ (PowerSeries.coeff n : PowerSeries ℤ → ℤ) (∏ k ∈ Finset.Icc 1 K, (1 - PowerSeries.X ^ (2 * k)) ^ (OpenSuperstringRowOddColumnGap.betaT r lam k).toNat) = (PowerSeries.coeff n : PowerSeries ℤ → ℤ) (OpenSuperstringRowOddColumnGap.infProd fun (k : ℕ) => (1 - PowerSeries.X ^ (2 * k)) ^ (OpenSuperstringRowOddColumnGap.betaT r lam k).toNat)"
+    },
+    {
+      "name": "OpenSuperstringRowOddColumnGap.ramond_derivation",
+      "statement": "∀ (r : ℕ), (∃! D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r, OpenSuperstringRowOddColumnGap.IsModeShift r D) ∧ ∀ (D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r), OpenSuperstringRowOddColumnGap.IsModeShift r D → (∀ (x : OpenSuperstringRowOddColumnGap.Fock r), D x = 0 ↔ ∃ (c : ℂ), x = (algebraMap ℂ (OpenSuperstringRowOddColumnGap.Fock r)) c) ∧ ∀ (A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ) (g : OpenSuperstringRowOddColumnGap.Fock r →ₐ[ℂ] OpenSuperstringRowOddColumnGap.Fock r), (∀ (m : ℕ) (i : Fin (2 * r)), g (OpenSuperstringRowOddColumnGap.bos r m i) = ∑ j : Fin (2 * r), A j i • OpenSuperstringRowOddColumnGap.bos r m j) → (∀ (m : ℕ) (i : Fin (2 * r)), g (OpenSuperstringRowOddColumnGap.fer r m i) = ∑ j : Fin (2 * r), A j i • OpenSuperstringRowOddColumnGap.fer r m j) → ∀ (x : OpenSuperstringRowOddColumnGap.Fock r), D (g x) = g (D x)",
+      "statement_sha256": "6f89266ab3d98dd36b73c40a9ef838890679ad2495a32d9c4fbf53a52f5241b7",
+      "statement_typed": "∀ (r : ℕ), (∃! D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r, OpenSuperstringRowOddColumnGap.IsModeShift r D) ∧ ∀ (D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r), OpenSuperstringRowOddColumnGap.IsModeShift r D → (∀ (x : OpenSuperstringRowOddColumnGap.Fock r), (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) x = 0 ↔ ∃ (c : ℂ), x = (algebraMap ℂ (OpenSuperstringRowOddColumnGap.Fock r) : ℂ → OpenSuperstringRowOddColumnGap.Fock r) c) ∧ ∀ (A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ) (g : OpenSuperstringRowOddColumnGap.Fock r →ₐ[ℂ] OpenSuperstringRowOddColumnGap.Fock r), (∀ (m : ℕ) (i : Fin (2 * r)), (g : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) (OpenSuperstringRowOddColumnGap.bos r m i) = ∑ j : Fin (2 * r), A j i • OpenSuperstringRowOddColumnGap.bos r m j) → (∀ (m : ℕ) (i : Fin (2 * r)), (g : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) (OpenSuperstringRowOddColumnGap.fer r m i) = ∑ j : Fin (2 * r), A j i • OpenSuperstringRowOddColumnGap.fer r m j) → ∀ (x : OpenSuperstringRowOddColumnGap.Fock r), (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) ((g : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) x) = (g : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) ((D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) x)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "OpenSuperstringRowOddColumnGap.ramond_growth_by_derivation",
+      "statement": "∀ (r : ℕ) (lam : Fin r → ℕ), Antitone lam → (∀ (N : ℕ), FiniteDimensional ℂ ↥(OpenSuperstringRowOddColumnGap.highestWeightSpace r lam N) ∧ OpenSuperstringRowOddColumnGap.mR r lam N = ↑(Module.finrank ℂ ↥(OpenSuperstringRowOddColumnGap.highestWeightSpace r lam N)) / 2) ∧ (∃ (D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r), OpenSuperstringRowOddColumnGap.IsModeShift r D) ∧ (∀ (D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r), OpenSuperstringRowOddColumnGap.IsModeShift r D → ∀ (N : ℕ), 1 ≤ N → (∀ x ∈ OpenSuperstringRowOddColumnGap.highestWeightSpace r lam N, D x ∈ OpenSuperstringRowOddColumnGap.highestWeightSpace r lam (N + 1)) ∧ Set.InjOn ⇑D ↑(OpenSuperstringRowOddColumnGap.highestWeightSpace r lam N)) ∧ ∀ (N : ℕ), 1 ≤ N → OpenSuperstringRowOddColumnGap.mR r lam N ≤ OpenSuperstringRowOddColumnGap.mR r lam (N + 1)",
+      "statement_sha256": "4e2b191903b1935b1618ec789fe10aa396b956a11161d55dee6ce5ec07a65a65",
+      "statement_typed": "∀ (r : ℕ) (lam : Fin r → ℕ), Antitone lam → (∀ (N : ℕ), FiniteDimensional ℂ ↥(OpenSuperstringRowOddColumnGap.highestWeightSpace r lam N) ∧ OpenSuperstringRowOddColumnGap.mR r lam N = (↑(Module.finrank ℂ ↥(OpenSuperstringRowOddColumnGap.highestWeightSpace r lam N)) : ℚ) / 2) ∧ (∃ (D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r), OpenSuperstringRowOddColumnGap.IsModeShift r D) ∧ (∀ (D : OpenSuperstringRowOddColumnGap.Fock r →ₗ[ℂ] OpenSuperstringRowOddColumnGap.Fock r), OpenSuperstringRowOddColumnGap.IsModeShift r D → ∀ (N : ℕ), 1 ≤ N → (∀ x ∈ OpenSuperstringRowOddColumnGap.highestWeightSpace r lam N, (D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) x ∈ OpenSuperstringRowOddColumnGap.highestWeightSpace r lam (N + 1)) ∧ Set.InjOn (⇑D : OpenSuperstringRowOddColumnGap.Fock r → OpenSuperstringRowOddColumnGap.Fock r) (↑(OpenSuperstringRowOddColumnGap.highestWeightSpace r lam N) : Set (OpenSuperstringRowOddColumnGap.Fock r))) ∧ ∀ (N : ℕ), 1 ≤ N → OpenSuperstringRowOddColumnGap.mR r lam N ≤ OpenSuperstringRowOddColumnGap.mR r lam (N + 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "OpenSuperstringRowOddColumnGap.ramond_law",
+      "statement": "∀ (r : ℕ), 1 ≤ r → ∀ (lam : Fin r → ℕ), Antitone lam → (∀ (N : ℕ), 1 ≤ N → ∃ (n : ℕ), OpenSuperstringRowOddColumnGap.mR r lam N = ↑n) ∧ (∃ (N0 : ℕ), OpenSuperstringRowOddColumnGap.IsFirstLevel 1 (OpenSuperstringRowOddColumnGap.mR r lam) N0) ∧ (lam = 0 → OpenSuperstringRowOddColumnGap.IsFirstLevel 1 (OpenSuperstringRowOddColumnGap.mR r lam) 2) ∧ (∀ (N : ℕ), 1 ≤ N → OpenSuperstringRowOddColumnGap.mR r lam N ≤ OpenSuperstringRowOddColumnGap.mR r lam (N + 1)) ∧ OpenSuperstringRowOddColumnGap.gapSet 1 (OpenSuperstringRowOddColumnGap.mR r lam) = ∅",
+      "statement_sha256": "35b1aeb81b422deffd5e61f64522e1b052dbec9e015075c4b73b64c64557c0a6",
+      "statement_typed": "∀ (r : ℕ), 1 ≤ r → ∀ (lam : Fin r → ℕ), Antitone lam → (∀ (N : ℕ), 1 ≤ N → ∃ (n : ℕ), OpenSuperstringRowOddColumnGap.mR r lam N = (↑n : ℚ)) ∧ (∃ (N0 : ℕ), OpenSuperstringRowOddColumnGap.IsFirstLevel 1 (OpenSuperstringRowOddColumnGap.mR r lam) N0) ∧ (lam = 0 → OpenSuperstringRowOddColumnGap.IsFirstLevel 1 (OpenSuperstringRowOddColumnGap.mR r lam) 2) ∧ (∀ (N : ℕ), 1 ≤ N → OpenSuperstringRowOddColumnGap.mR r lam N ≤ OpenSuperstringRowOddColumnGap.mR r lam (N + 1)) ∧ OpenSuperstringRowOddColumnGap.gapSet 1 (OpenSuperstringRowOddColumnGap.mR r lam) = ∅"
+    }
+  ]
+}

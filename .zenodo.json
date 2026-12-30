@@ -1,0 +1,169 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Open Superstring Single-Gap Law",
+  "description": "For even D=2r+2>=4 the projected light-cone character series of the open superstring is treated as a formal family of combinations of characters of SO(D-1) and Spin(D-1), genuine characters at the massive levels N>=1. A gap is a level of zero multiplicity after the first level at which an irreducible character has positive multiplicity in its sector’s level range. In the Neveu-Schwarz sector, counted from the massless level N=0, every irreducible character has a first level of positive multiplicity. Only the next level can be a gap. This happens exactly for single rows (only the vector if D=4), columns of odd height 3<=h<=r and the scalar outside D=6,10. Each unprojected Neveu-Schwarz series factors as an infinite product. In positive degree the oscillator derivation is injective, giving weak Ramond growth and no gaps for N>=1. Basile and Markou found the depth-one exclusions for D=10. Weyl's character formula is not formalized and serves only to interpret the statements. Lean proves all 14 compared statements without external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/open-superstring-single-gap-law",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "open superstring",
+    "orthogonal group characters",
+    "multiplicities",
+    "infinite products",
+    "Cauchy determinant",
+    "hep-th",
+    "math.CO",
+    "math.RT",
+    "MSC 2020: 81T30",
+    "MSC 2020: 17B10",
+    "MSC 2020: 05E05"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25793358",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/open-superstring-single-gap-law",
+      "relation": "isSupplementTo",
+      "resource_type": "other",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2405.18467",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2609.04107",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/0550-3213(86)90525-0",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0370-2693(86)91076-2",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0370-2693(86)90329-1",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://web.archive.org/web/20200214100242id_/http://inspirehep.net/record/234762/files/CountingStringStates.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1088/0305-4470/21/21/009",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://zbmath.org/4073237",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:hep-th/9902109",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/S0370-2693(99)00338-X",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:hep-th/0005097",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/S0370-2693(00)00666-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1007.2622",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.nuclphysb.2011.01.002",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1211.1018",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.nuclphysb.2013.08.003",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2511.07524",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2309.15988",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://www.diva-portal.org/smash/get/diva2:2084246/FULLTEXT01.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:math/0206036",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://oeis.org/A005295",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1007/978-1-4613-0787-7_36",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2303.00576",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1607.05849",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.physleta.2016.12.006",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

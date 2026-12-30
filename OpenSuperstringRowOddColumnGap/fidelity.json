@@ -1,0 +1,854 @@
+{
+  "schema_version": 2,
+  "discipline": "physics",
+  "sources_sha256": "cf06ebde5a14f9f420d1cd9604d034c1bf4bc9b24bd475b8695c37018fbd3fe7",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 791,
+    "compared_theorems": 14,
+    "supporting": 777,
+    "note": "OpenSuperstringRowOddColumnGap/Verify.lean runs #print axioms on 791 declarations: the 14 library theorems that prove the statements compared in Challenge.lean and 777 other theorems and lemmas. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "\"For every even dimension D >= 4, we classify level gaps (missing levels after first appearance) in the open superstring character family under SO(D-1) and Spin(D-1). [...] every [nonempty] Neveu-Schwarz gap set is {1}, occurring only for single rows (only the vector at D = 4), odd columns of height >= 3, and the scalar outside D = 6, 10.\". [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: in the Neveu-Schwarz sector (levels N ≥ 0) λ occurs, and its gap set is empty or {1}. It is {1} exactly if λ is a row (k) with k ≥ 1 (and k = 1 if r = 1), a column (1^h) with h odd and 3 ≤ h ≤ r, or the scalar with r not 2 or 4. In the Ramond sector (levels N ≥ 1) the weight λ + (1/2, ..., 1/2) occurs, its multiplicity is weakly increasing, and its gap set is empty.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.open_superstring_gap_law",
+      "lean_statement_sha256": "61ee73215f1d6f40bec861d05466dea45f73641f17ad444ab3da153a6971acd5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the first three conjuncts of open_superstring_gap_law for all r ≥ 1 (D = 2r + 2 ≥ 4) and Antitone lam: occurrence (∃ N, 0 < mNS r lam N), gapSet 0 (mNS r lam) ∈ {∅, {1}}, and the exact biconditional for gapSet 0 (mNS r lam) = {1} covering single rows (restricted to k = 1 when r = 1), odd columns with 3 ≤ h ≤ r, and lam = 0 with r ≠ 2, 4.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.open_superstring_gap_law_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "is_main": true,
+      "informal_statement": "\"An infinite-product factorization\" [of the Neveu-Schwarz multiplicity series of every λ ≠ ()]. [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers that is not zero: the Neveu-Schwarz multiplicity series is u^E(r,λ) times the product over m ≥ 1 of (1 + u^(2m-1))^(α̃_m) divided by the product over k ≥ 1 of (1 - u^(2k))^(β̃_k). All these exponents are nonnegative, β̃_1 = d(λ) - 1 with d(λ) the number of distinct nonzero parts, and β̃_2 ≥ 1.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_factorization",
+      "lean_statement_sha256": "c5fde506ef47d787962a2ada3b9e2da81ef65483a82fe46bfc3614ef6be452d9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches ns_factorization: for all r ≥ 1 and Antitone lam ≠ 0, MNS r lam = PowerSeries.X ^ leadExp r lam * nsProduct r lam with nonnegative exponents alphaT, betaT.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_factorization_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "is_main": true,
+      "informal_statement": "\"In the Ramond sector, [...] for all massive levels N >= 1, [...] no gaps occur.\". [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: in the Neveu-Schwarz sector (levels N ≥ 0) λ occurs, and its gap set is empty or {1}. It is {1} exactly if λ is a row (k) with k ≥ 1 (and k = 1 if r = 1), a column (1^h) with h odd and 3 ≤ h ≤ r, or the scalar with r not 2 or 4. In the Ramond sector (levels N ≥ 1) the weight λ + (1/2, ..., 1/2) occurs, its multiplicity is weakly increasing, and its gap set is empty.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.open_superstring_gap_law",
+      "lean_statement_sha256": "61ee73215f1d6f40bec861d05466dea45f73641f17ad444ab3da153a6971acd5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the fourth and sixth conjuncts of open_superstring_gap_law for all r ≥ 1 and Antitone lam: existence of a massive level N ≥ 1 with 0 < mR r lam N (non-vacuous occurrence) and gapSet 1 (mR r lam) = ∅.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.open_superstring_gap_law_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "is_main": true,
+      "informal_statement": "\"In the Ramond sector, [...] weak growth for all massive levels N >= 1\". [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: in the Neveu-Schwarz sector (levels N ≥ 0) λ occurs, and its gap set is empty or {1}. It is {1} exactly if λ is a row (k) with k ≥ 1 (and k = 1 if r = 1), a column (1^h) with h odd and 3 ≤ h ≤ r, or the scalar with r not 2 or 4. In the Ramond sector (levels N ≥ 1) the weight λ + (1/2, ..., 1/2) occurs, its multiplicity is weakly increasing, and its gap set is empty.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.open_superstring_gap_law",
+      "lean_statement_sha256": "61ee73215f1d6f40bec861d05466dea45f73641f17ad444ab3da153a6971acd5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the fifth conjunct of open_superstring_gap_law for all r ≥ 1 and Antitone lam: ∀ N, 1 ≤ N → mR r lam N ≤ mR r lam (N + 1).",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.open_superstring_gap_law_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "is_main": true,
+      "informal_statement": "\"In the Ramond sector, an injective derivation [injective on the highest weight vectors of each degree N >= 1] proves weak growth for all massive levels N >= 1\"",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ramond_growth_by_derivation",
+      "lean_statement_sha256": "4e2b191903b1935b1618ec789fe10aa396b956a11161d55dee6ce5ec07a65a65",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches ramond_growth_by_derivation for all r : ℕ and Antitone lam: finite-dimensional highestWeightSpace r lam N with mR r lam N = finrank / 2, existence of a mode-shifting derivation D, degree-raising and Set.InjOn of D on highestWeightSpace r lam N for all N ≥ 1, and resulting weak growth mR r lam N ≤ mR r lam (N + 1) for all N ≥ 1.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ramond_growth_by_derivation_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "is_main": true,
+      "informal_statement": "\"all exponents α̃_m(r, λ) (m ≥ 1) and β̃_k(r, λ) (k ≥ 1) are nonnegative integers\" [for λ ≠ ()]. [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers that is not zero: the Neveu-Schwarz multiplicity series is u^E(r,λ) times the product over m ≥ 1 of (1 + u^(2m-1))^(α̃_m) divided by the product over k ≥ 1 of (1 - u^(2k))^(β̃_k). All these exponents are nonnegative, β̃_1 = d(λ) - 1 with d(λ) the number of distinct nonzero parts, and β̃_2 ≥ 1.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_factorization",
+      "lean_statement_sha256": "c5fde506ef47d787962a2ada3b9e2da81ef65483a82fe46bfc3614ef6be452d9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the first two conjuncts of ns_factorization: for all r ≥ 1 and Antitone lam ≠ 0, ∀ m, 1 ≤ m → 0 ≤ alphaT r lam m and ∀ k, 1 ≤ k → 0 ≤ betaT r lam k.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_factorization_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "is_main": true,
+      "informal_statement": "\"If λ ≠ (), then M(λ; u) = u^E(r, λ) ∏_{m ≥ 1} (1 + u^(2m-1))^α̃_m / ∏_{k ≥ 1} (1 - u^(2k))^β̃_k. Moreover, β̃_1 = d(λ) - 1 and β̃_2 ≥ 1.\". [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers that is not zero: the Neveu-Schwarz multiplicity series is u^E(r,λ) times the product over m ≥ 1 of (1 + u^(2m-1))^(α̃_m) divided by the product over k ≥ 1 of (1 - u^(2k))^(β̃_k). All these exponents are nonnegative, β̃_1 = d(λ) - 1 with d(λ) the number of distinct nonzero parts, and β̃_2 ≥ 1.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_factorization",
+      "lean_statement_sha256": "c5fde506ef47d787962a2ada3b9e2da81ef65483a82fe46bfc3614ef6be452d9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches all five conjuncts of ns_factorization: nonnegativity of alphaT and betaT for indices ≥ 1 (making Int.toNat in nsProduct lossless), MNS r lam = X ^ leadExp r lam * nsProduct r lam, betaT r lam 1 = numParts lam - 1, and 1 ≤ betaT r lam 2.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_factorization_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "is_main": true,
+      "informal_statement": "\"If λ = (), then M((); u) = (1 - u) ∏_{m ≥ 2} (1 + u^(2m-1))^α̃_m / ∏_{k ≥ 2} (1 - u^(2k))^β̃_k, with explicit closed-form exponents\" [α̃_1 = 0, α̃_m = m - 2 for 2 ≤ m ≤ r, α̃_m = min(2r, m - 1) for m ≥ r + 1; β̃_1 = 0, β̃_k = 2⌊k/2⌋ - 1 for 2 ≤ k ≤ r, β̃_k = 2⌊k/2⌋ for k ≥ 2 with r + 1 ≤ k ≤ 2r - 1, β̃_k = 2r for k ≥ 2r] \"satisfying the interlacing inequalities α̃_k ≤ β̃_k ≤ α̃_(k+1) for all k ≥ 2\" [; all these exponents are nonnegative].",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_scalar_factorization",
+      "lean_statement_sha256": "2af96efdc1fae082eb3e37dbbc744e50f117da86e322b102fa359ae6edba8e6e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches all eleven conjuncts of ns_scalar_factorization for all r ≥ 1: MNS r 0 = (1 - X) * nsProduct r 0 with alphaT r 0 1 = 0 and betaT r 0 1 = 0 (so factors at index 1 equal 1), nonnegativity of all exponents for indices ≥ 1, every closed-form piecewise value, and interlacing alphaT r 0 k ≤ betaT r 0 k ≤ alphaT r 0 (k + 1) for all k ≥ 2.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_scalar_factorization_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "is_main": true,
+      "informal_statement": "\"c_D(λ, n) ≥ 0 for every λ and every n ≥ 2 (and every n ≥ 0 when λ ≠ ())\"",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_nonneg",
+      "lean_statement_sha256": "6e9282f3bf4c99e76474b63eeecef377bbc00fc54cefd2a5851d133ff7ae60df",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches all three conjuncts of ns_nonneg for all r ≥ 1 and Antitone lam: 0 ≤ cNS r lam n for n ≥ 2, 0 ≤ cNS r lam n for all n when lam ≠ 0, and 0 ≤ mNS r lam N for all N ≥ 1.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_nonneg_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "is_main": false,
+      "informal_statement": "\"At the formal massless level N = 0 [...] m((), 0) = -1, m((1), 0) = 1, and m(λ, 0) = 0 for all λ ∉ {(), (1)}.\". [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: the Neveu-Schwarz multiplicity at level 0 is -1 for the scalar, 1 for the vector (1) and 0 for every other λ. If only the levels N ≥ 1 count, the vector first occurs at level 2 and has no gap, and for every other λ the first level and the gap set do not change.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_massless_level",
+      "lean_statement_sha256": "4ee0fa4109a346a39a1d650bc39f884443e51ff610363d3a3b18a55921b84781",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the first conjunct of ns_massless_level for all r ≥ 1 and Antitone lam: mNS r lam 0 = if lam = 0 then -1 else if lam = row r 1 then 1 else 0 (with row r 1 ≠ 0 since r ≥ 1).",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_massless_level_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "is_main": false,
+      "informal_statement": "\"If one restricts strictly to massive levels N ≥ 1, then λ = (1) first appears at N = 2 and has no massive-level gap, while N_0(λ) and G(λ) are unchanged for every λ ≠ (1).\". [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: the Neveu-Schwarz multiplicity at level 0 is -1 for the scalar, 1 for the vector (1) and 0 for every other λ. If only the levels N ≥ 1 count, the vector first occurs at level 2 and has no gap, and for every other λ the first level and the gap set do not change.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_massless_level",
+      "lean_statement_sha256": "4ee0fa4109a346a39a1d650bc39f884443e51ff610363d3a3b18a55921b84781",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the second and third conjuncts of ns_massless_level for all r ≥ 1 and Antitone lam: for lam = row r 1, IsFirstLevel 1 (mNS r lam) 2 and gapSet 1 (mNS r lam) = ∅; for lam ≠ row r 1, IsFirstLevel 1 and IsFirstLevel 0 agree on all N0 and gapSet 1 equals gapSet 0.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_massless_level_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "is_main": true,
+      "informal_statement": "\"N_0(λ) < ∞, and every nonempty gap set G(λ) is strictly {1}\". [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: in the Neveu-Schwarz sector (levels N ≥ 0) λ occurs, and its gap set is empty or {1}. It is {1} exactly if λ is a row (k) with k ≥ 1 (and k = 1 if r = 1), a column (1^h) with h odd and 3 ≤ h ≤ r, or the scalar with r not 2 or 4. In the Ramond sector (levels N ≥ 1) the weight λ + (1/2, ..., 1/2) occurs, its multiplicity is weakly increasing, and its gap set is empty.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.open_superstring_gap_law",
+      "lean_statement_sha256": "61ee73215f1d6f40bec861d05466dea45f73641f17ad444ab3da153a6971acd5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the first two conjuncts of open_superstring_gap_law for all r ≥ 1 and Antitone lam: ∃ N, 0 < mNS r lam N (so a least N0 exists in ℕ) and gapSet 0 (mNS r lam) = ∅ ∨ gapSet 0 (mNS r lam) = {1}.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.open_superstring_gap_law_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "is_main": true,
+      "informal_statement": "\"G(()) = {1} if r ∉ {2, 4} [...], and G(()) = ∅ if r ∈ {2, 4} [...]. Specifically, the first appearance is at massive level N_0 = 1 for r = 1, N_0 = 2 for r = 2, and N_0 = 3 for all r ≥ 3.\". [Theorem context: For r ≥ 1: every weakly decreasing λ is zero, a rectangle (k^h) with k ≥ 1 and 1 ≤ h ≤ r, or has at least two distinct nonzero parts. The theorem gives the Neveu-Schwarz gap set in each case, and the first level min(r, 3) of the scalar. The gap set is empty for rectangles with k ≥ 2 and 2 ≤ h ≤ r and for every λ with at least two distinct nonzero parts.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_gap_classification",
+      "lean_statement_sha256": "583c0e69266e07e5c2a219641ef177f616b475632904aba755fd898cde573543",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the second and third conjuncts of ns_gap_classification for all r ≥ 1: IsFirstLevel 0 (mNS r 0) (min r 3) (which equals 1 for r = 1, 2 for r = 2, and 3 for r ≥ 3) and gapSet 0 (mNS r 0) = if r = 2 ∨ r = 4 then ∅ else {1}.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_gap_classification_nonvacuous"
+    },
+    {
+      "id": "C14",
+      "is_main": true,
+      "informal_statement": "\"if r ≥ 2 (D ≥ 6), then G((k)) = {1} for every k ≥ 1; if r = 1 (D = 4), then G((1)) = {1} and G((k)) = ∅ for every k ≥ 2.\". [Theorem context: For r ≥ 1: every weakly decreasing λ is zero, a rectangle (k^h) with k ≥ 1 and 1 ≤ h ≤ r, or has at least two distinct nonzero parts. The theorem gives the Neveu-Schwarz gap set in each case, and the first level min(r, 3) of the scalar. The gap set is empty for rectangles with k ≥ 2 and 2 ≤ h ≤ r and for every λ with at least two distinct nonzero parts.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_gap_classification",
+      "lean_statement_sha256": "583c0e69266e07e5c2a219641ef177f616b475632904aba755fd898cde573543",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the fourth and fifth conjuncts of ns_gap_classification for all r ≥ 1: for r ≥ 2 and k ≥ 1, gapSet 0 (mNS r (row r k)) = {1}; for r = 1, gapSet 0 (mNS 1 (row 1 1)) = {1} and gapSet 0 (mNS 1 (row 1 k)) = ∅ for k ≥ 2.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_gap_classification_nonvacuous"
+    },
+    {
+      "id": "C15",
+      "is_main": true,
+      "informal_statement": "\"G((1^h)) = {1} if h is odd (3 ≤ h ≤ r), and G((1^h)) = ∅ if h is even (2 ≤ h ≤ r).\". [Theorem context: For r ≥ 1: every weakly decreasing λ is zero, a rectangle (k^h) with k ≥ 1 and 1 ≤ h ≤ r, or has at least two distinct nonzero parts. The theorem gives the Neveu-Schwarz gap set in each case, and the first level min(r, 3) of the scalar. The gap set is empty for rectangles with k ≥ 2 and 2 ≤ h ≤ r and for every λ with at least two distinct nonzero parts.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_gap_classification",
+      "lean_statement_sha256": "583c0e69266e07e5c2a219641ef177f616b475632904aba755fd898cde573543",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the sixth conjunct of ns_gap_classification for all r ≥ 1: for 2 ≤ h ≤ r, Odd h (equivalently 3 ≤ h ≤ r odd) gives gapSet 0 (mNS r (col r h)) = {1} and Even h gives gapSet 0 (mNS r (col r h)) = ∅.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_gap_classification_nonvacuous"
+    },
+    {
+      "id": "C16",
+      "is_main": true,
+      "informal_statement": "\"Multi-row, multi-column rectangles (k ≥ 2, 2 ≤ h ≤ r): G((k^h)) = ∅.\". [Theorem context: For r ≥ 1: every weakly decreasing λ is zero, a rectangle (k^h) with k ≥ 1 and 1 ≤ h ≤ r, or has at least two distinct nonzero parts. The theorem gives the Neveu-Schwarz gap set in each case, and the first level min(r, 3) of the scalar. The gap set is empty for rectangles with k ≥ 2 and 2 ≤ h ≤ r and for every λ with at least two distinct nonzero parts.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_gap_classification",
+      "lean_statement_sha256": "583c0e69266e07e5c2a219641ef177f616b475632904aba755fd898cde573543",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the seventh conjunct of ns_gap_classification for all r ≥ 1: ∀ k h, 2 ≤ k → 2 ≤ h → h ≤ r → gapSet 0 (mNS r (rect r k h)) = ∅.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_gap_classification_nonvacuous"
+    },
+    {
+      "id": "C17",
+      "is_main": true,
+      "informal_statement": "\"Non-rectangular weights (d(λ) ≥ 2): G(λ) = ∅.\" The case list is exhaustive. [Theorem context: For r ≥ 1: every weakly decreasing λ is zero, a rectangle (k^h) with k ≥ 1 and 1 ≤ h ≤ r, or has at least two distinct nonzero parts. The theorem gives the Neveu-Schwarz gap set in each case, and the first level min(r, 3) of the scalar. The gap set is empty for rectangles with k ≥ 2 and 2 ≤ h ≤ r and for every λ with at least two distinct nonzero parts.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_gap_classification",
+      "lean_statement_sha256": "583c0e69266e07e5c2a219641ef177f616b475632904aba755fd898cde573543",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the first and eighth conjuncts of ns_gap_classification for all r ≥ 1: trichotomy (every Antitone lam is 0, a rectangle rect r k h with 1 ≤ k and 1 ≤ h ≤ r, or has 2 ≤ numParts lam) and gapSet 0 (mNS r lam) = ∅ whenever 2 ≤ numParts lam.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_gap_classification_nonvacuous"
+    },
+    {
+      "id": "C18",
+      "is_main": true,
+      "informal_statement": "\"for every non-rectangular weight (d(λ) ≥ 2), m(λ, N + 1) ≥ m(λ, N) for all N ≥ 0; for every non-scalar weight (λ ≠ ()), m(λ, N + 2) ≥ m(λ, N) for all N ≥ 0.\"",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_growth",
+      "lean_statement_sha256": "1ed67d30a4d224d7fceec5da99218a561da0fbb29cc630113e5ce6aeaa49c131",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches both conjuncts of ns_growth for all r ≥ 1 and Antitone lam: step-1 monotonicity for 2 ≤ numParts lam and step-2 monotonicity for lam ≠ 0, both for all N : ℕ.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_growth_nonvacuous"
+    },
+    {
+      "id": "C19",
+      "is_main": false,
+      "informal_statement": "\"c((), 0) = 1, c((), 1) = -1, and c((), n) ≥ 0 for every integer n ≥ 2\"; \"(m(1), m(2), m(3), m(4))\" is \"(1, 0, 2, 1)\" for r = 1, \"(0, 1, 1, 1)\" for r = 2, \"(0, 0, 2, 0)\" for r = 3, \"(0, 0, 1, 1)\" for r = 4 and \"(0, 0, 1, 0)\" for every r ≥ 5; \"For every r ≥ 1 and every integer N ≥ 5, m((), N) ≥ 1.\"",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ns_scalar_levels",
+      "lean_statement_sha256": "01add4fd44553d51fae8127b382af4e286bb817115ea3798e1e03e19e0fa64fe",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches all nine conjuncts of ns_scalar_levels for all r ≥ 1: cNS r 0 0 = 1, cNS r 0 1 = -1, nonnegativity for n ≥ 2, exact (m(1), m(2), m(3), m(4)) for r = 1, 2, 3, 4 and all r ≥ 5, and 1 ≤ mNS r 0 N for all N ≥ 5.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ns_scalar_levels_nonvacuous"
+    },
+    {
+      "id": "C20",
+      "is_main": true,
+      "informal_statement": "\"m_R(λ, N) ∈ ℤ_{≥ 0} for all massive levels N ≥ 1\". [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: the Ramond multiplicity of λ + (1/2, ..., 1/2) is a natural number at every level N ≥ 1 and weakly increasing in N ≥ 1. The weight occurs at some level N ≥ 1, the first one is 2 if λ = 0, and the gap set is empty.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ramond_law",
+      "lean_statement_sha256": "35b1aeb81b422deffd5e61f64522e1b052dbec9e015075c4b73b64c64557c0a6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the first conjunct of ramond_law for all r ≥ 1 and Antitone lam: ∀ N, 1 ≤ N → ∃ n : ℕ, mR r lam N = n.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ramond_law_nonvacuous"
+    },
+    {
+      "id": "C21",
+      "is_main": true,
+      "informal_statement": "\"N_0(λ) < ∞ (with N_0(()) = 2)\" [in the Ramond sector, over the levels N ≥ 1]; \"The multiplicity sequence is weakly increasing across all massive levels N ≥ 1\"; \"G_R(λ) = ∅ for every even D = 2r + 2 ≥ 4 and every dominant weight λ.\". [Theorem context: For r ≥ 1, D = 2r + 2 and a weakly decreasing λ of r natural numbers: the Ramond multiplicity of λ + (1/2, ..., 1/2) is a natural number at every level N ≥ 1 and weakly increasing in N ≥ 1. The weight occurs at some level N ≥ 1, the first one is 2 if λ = 0, and the gap set is empty.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ramond_law",
+      "lean_statement_sha256": "35b1aeb81b422deffd5e61f64522e1b052dbec9e015075c4b73b64c64557c0a6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the second through fifth conjuncts of ramond_law for all r ≥ 1 and Antitone lam: existence of N0 with IsFirstLevel 1 (mR r lam) N0, IsFirstLevel 1 (mR r 0) 2 for lam = 0, weak monotonicity mR r lam N ≤ mR r lam (N + 1) for all N ≥ 1, and gapSet 1 (mR r lam) = ∅.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.ramond_law_nonvacuous"
+    },
+    {
+      "id": "C22",
+      "is_main": true,
+      "informal_statement": "\"In the GSO-projected NS sector [for D = 10], every nonempty gap set is strictly {1}, and G(λ) = {1} if and only if λ = (k) is a single row (k ≥ 1) or λ = (1, 1, 1) is the 3-form (which first appears at N_0 = 1, vanishes at N = 2, and is positive for every N ≥ 3). In particular, the scalar () (first appearing at N_0 = 3 with m((), 3) = m((), 4) = 1) [...] [has] empty gap set.\". [Theorem context: For D = 10 and a weakly decreasing λ of 4 natural numbers: the Neveu-Schwarz gap set (levels N ≥ 0) is empty or {1}, and it is {1} exactly for the rows (k) with k ≥ 1 and for (1,1,1). The theorem gives the first levels of (1,1,1) and of the scalar, which are 1 and 3. The Ramond multiplicity is weakly increasing over the levels N ≥ 1, and its gap set is empty.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.critical_dimension_law",
+      "lean_statement_sha256": "31c0ee759be0468f88061fd88df9f2b2178a062ba56e732ff3280d436400ec34",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the first four conjuncts of critical_dimension_law for Antitone lam : Fin 4 → ℕ (r = 4, D = 10): gapSet 0 (mNS 4 lam) ∈ {∅, {1}}, exact biconditional for {1} (single rows k ≥ 1 or 3-form col 4 3), 3-form behavior (N0 = 1, m(2) = 0, m(N) > 0 for N ≥ 3), and scalar behavior (N0 = 3, m(3) = m(4) = 1, empty gap set).",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.critical_dimension_law_nonvacuous"
+    },
+    {
+      "id": "C23",
+      "is_main": true,
+      "informal_statement": "\"In the GSO-projected Ramond sector, for every dominant weight λ of SO(9) [...], the multiplicity m_R(λ, N) is weakly increasing for all massive levels N ≥ 1, and G_R(λ) = ∅.\". [Theorem context: For D = 10 and a weakly decreasing λ of 4 natural numbers: the Neveu-Schwarz gap set (levels N ≥ 0) is empty or {1}, and it is {1} exactly for the rows (k) with k ≥ 1 and for (1,1,1). The theorem gives the first levels of (1,1,1) and of the scalar, which are 1 and 3. The Ramond multiplicity is weakly increasing over the levels N ≥ 1, and its gap set is empty.]",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.critical_dimension_law",
+      "lean_statement_sha256": "31c0ee759be0468f88061fd88df9f2b2178a062ba56e732ff3280d436400ec34",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches the fifth and sixth conjuncts of critical_dimension_law for Antitone lam : Fin 4 → ℕ: weak monotonicity mR 4 lam N ≤ mR 4 lam (N + 1) for all N ≥ 1 and gapSet 1 (mR 4 lam) = ∅ (non-vacuous occurrence at r = 4 also follows from ramond_law).",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.critical_dimension_law_nonvacuous"
+    },
+    {
+      "id": "C24a",
+      "is_main": false,
+      "informal_statement": "For every `r ≥ 0` and `n ≥ 0`, the coefficient of `u^n` in `Z_NS`, times the Weyl denominator, is a finite sum over dominant `λ` of `c_D(λ, n)` times the Weyl numerator for `λ`. For every `N ≥ 0`, the coefficient of `q^N` in `2 Z_R`, times the Weyl denominator, is a finite sum over dominant `λ` of the integer `mR2 r λ N`, which is `2 m_R(λ, N)`, times the Weyl numerator for `λ + (1/2, ..., 1/2)`. Every dominant `λ` with a nonzero coefficient is in the sum. The numerator for the weight `0` is the denominator. For weakly decreasing vectors `μ` and `ν` of nonnegative integers, the coefficient of `exp(ν / 2)` in the numerator for `μ / 2` is `1` if `μ = ν` and `0` otherwise.",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.character_expansion",
+      "lean_statement_sha256": "8e442d6749dab787bcfd09128d51054e87b4b4d4071961371f780906ba08a509",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches all four conjuncts of character_expansion for every r : ℕ: weylNum r 0 = weylDen r, dominance orthogonality (weylNum r μ).coeff ν = δ_{μ,ν} for Antitone nonnegative μ, ν, and exact finite expansions of (coeff n (ZNS r)) * weylDen r and (coeff N (ZR2 r)) * weylDen r with complete support of nonzero dominant coefficients."
+    },
+    {
+      "id": "C24b",
+      "is_main": false,
+      "informal_statement": "For every `r ≥ 0`, every vector `λ` of `r` natural numbers, in any order, and `K ≥ n`, the coefficient of degree `n` in the product over `1 ≤ m ≤ K` is that in the infinite product. This holds for `Z_NS`, for `2 Z_R`, whose products carry the spinor character as a fixed factor, and for the two products `∏_{m ≥ 1} (1 + u^(2m-1))^max(α̃_m, 0)` and `∏_{k ≥ 1} (1 - u^(2k))^max(β̃_k, 0)`.",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.partial_products_stable",
+      "lean_statement_sha256": "263f33c0e4e4f3c4b4d8d1017112ab913a0907c64b8f1bce9899473dc4ea6b29",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Matches all four conjuncts of partial_products_stable for all r : ℕ, arbitrary lam : Fin r → ℕ, and all n ≤ K: degree-n coefficient agreement between the K-th partial product and the infProd series for ZNS, ZR2, and the numerator and denominator of nsProduct.",
+      "nonvacuous_witness": "OpenSuperstringRowOddColumnGap.Sanity.partial_products_stable_nonvacuous"
+    },
+    {
+      "id": "C25",
+      "is_main": false,
+      "informal_statement": "For every r ≥ 0: the free graded-commutative algebra over the complex numbers on even generators a and odd generators b, with modes n ≥ 1 and 2r upper indices, has exactly one linear map D with the Leibniz rule that sends each generator of mode n to n times the generator of mode n + 1 with the same index. Its kernel is the constants. It commutes with every algebra endomorphism that acts on the upper indices by one matrix, the same for all modes and both kinds of generators.",
+      "lean_theorem": "OpenSuperstringRowOddColumnGap.ramond_derivation",
+      "lean_statement_sha256": "6f89266ab3d98dd36b73c40a9ef838890679ad2495a32d9c4fbf53a52f5241b7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches all parts of ramond_derivation for every r : ℕ: existence and uniqueness of D satisfying IsModeShift r D, kernel characterization D x = 0 ↔ ∃ c : ℂ, x = algebraMap ℂ (Fock r) c, and commutation D (g x) = g (D x) with every ℂ-algebra endomorphism g acting by a 2r × 2r complex matrix A on upper indices of all bos and fer generators."
+    },
+    {
+      "id": "U1",
+      "is_main": false,
+      "informal_statement": "The text concludes from C9 that every massive level of the Neveu-Schwarz sector is the character of a genuine representation of `SO(2r+1)`.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Identifying weylNum r μ / weylDen r with the character of an irreducible finite-dimensional representation of SO(2r+1) requires Weyl's character formula for compact Lie groups, which is not in Mathlib.",
+      "justification": "The algebraic ingredients (nonnegativity of cNS/mNS at massive levels in ns_nonneg and finite expansion in weylNum/weylDen in character_expansion) are proved in Lean, while the final representation-theoretic interpretation remains outside Lean because Mathlib lacks Weyl's character formula."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.Ccount",
+      "kind": "division_operator",
+      "justification": "Natural-number floor division k / 2 matches ⌊k/2⌋ in the definition of C(r, k) exactly for all k : ℕ."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.Ccount",
+      "kind": "nat_truncating_sub",
+      "justification": "On the theorem domain 1 ≤ r and 1 ≤ k, k ≤ r implies k / 2 < r + 1, 2 * r ≥ 2 prevents underflow in 2 * r - 1, and k ≤ 2 * r - 1 implies k / 2 ≤ r - 1 < r, so none of the three natural subtractions underflows."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.IsRaising",
+      "kind": "nat_truncating_sub",
+      "justification": "The expression 3 * r - 1 - i.val appears only in the branch where ¬ (i.val < r) for i : Fin (2 * r), which guarantees r ≤ i.val < 2 * r (hence r ≥ 1 and 3 * r - 1 - i.val ≥ r), so it never underflows."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.Lval",
+      "kind": "nat_truncating_sub",
+      "justification": "Since i : Fin r satisfies i.val < r, the natural subtraction r - 1 - i.val is always exact and never underflows."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.Ncount",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: the subtraction |(L : ℤ) - (M : ℤ)| is performed in ℤ, not ℕ."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.alphaT",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction 2 * m - 1 does not underflow for m ≥ 1, which holds both inside infProd (Finset.Icc 1 n) and in all theorem quantifiers (1 ≤ m); the outer subtraction is in ℤ."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.betaT",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: every subtraction in betaT is performed in ℤ, not ℕ."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.highestWeightSpace",
+      "kind": "junk_value_api",
+      "justification": "Each indexed infimum (⨅) in Submodule ℂ (Fock r) runs over a provably nonempty index set (witnessed by degOp r, act M, and 0 : Mat r), and mem_highestWeightSpace proves equivalence with the concrete eigenspace and kernel conditions."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.mR",
+      "kind": "division_operator",
+      "justification": "Division by 2 is exact field division in ℚ (2 ≠ 0), restoring the explicit 1/2 GSO prefactor from mR2; ramond_law proves mR r lam N is a natural number for all 1 ≤ r, Antitone lam, and 1 ≤ N."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.nsFactor",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural subtraction 2 * m - 1 does not underflow for m ≥ 1 (as evaluated inside infProd over Finset.Icc 1 n and in partial_products_stable); the subtraction 1 - X ^ (2 * m) is ring subtraction in PowerSeries (T r)."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.nsProduct",
+      "kind": "nat_truncating_sub",
+      "justification": "Inside infProd over Finset.Icc 1 n, m ≥ 1 so 2 * m - 1 never underflows; moreover ns_factorization and ns_scalar_factorization prove 0 ≤ alphaT and 0 ≤ betaT for all 1 ≤ r, Antitone lam, and indices ≥ 1, so Int.toNat never clamps negative values on the theorem domain."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.ns_factorization",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: (numParts lam : ℤ) - 1 is exact subtraction in ℤ, not ℕ."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.ns_scalar_factorization",
+      "kind": "division_operator",
+      "justification": "Natural-number floor division ((k / 2 : ℕ) : ℤ) matches ⌊k/2⌋ in the closed-form formula for β̃_k(r, ()) verbatim."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.ns_scalar_factorization",
+      "kind": "nat_truncating_sub",
+      "justification": "The hypothesis hr : 1 ≤ r ensures 2 * r ≥ 2, so the upper bound 2 * r - 1 never underflows; all other subtractions in the statement are in PowerSeries ℤ or ℤ."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.partial_products_stable",
+      "kind": "nat_truncating_sub",
+      "justification": "Both Finset.Icc 1 K and infProd evaluate the index m at m ≥ 1 so 2 * m - 1 never underflows; Int.toNat matches nsProduct verbatim and is lossless on dominant weights with r ≥ 1 by ns_factorization and ns_scalar_factorization."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.rFactor",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: 1 - PowerSeries.X ^ m is ring subtraction in PowerSeries (T r), not truncating ℕ subtraction."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.ramond_growth_by_derivation",
+      "kind": "division_operator",
+      "justification": "Division by 2 in (Module.finrank ℂ (highestWeightSpace r lam N) : ℚ) / 2 is exact field division in ℚ (2 ≠ 0), matching mR."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.rho2",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: (r : ℤ) - 1 - (i.val : ℤ) is exact subtraction in ℤ, not ℕ."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.weylDen",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: 1 - e (...) is ring subtraction in T r, not truncating ℕ subtraction."
+    },
+    {
+      "declaration": "OpenSuperstringRowOddColumnGap.weylNum",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false positive: (s i : ℤ) * (μ (σ i) + rho2 r (σ i)) - rho2 r i is exact subtraction in ℤ, not ℕ."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.mR",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (GSO-Projected Ramond Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines mR r lam N in ℚ as (mR2 r lam N : ℚ) / 2, using exact rational division by 2 in ℚ. Takes arbitrary r, N : ℕ and arbitrary lam : Fin r → ℕ without assuming integrality, nonnegativity, 1 ≤ r, 1 ≤ N, or Antitone lam (integrality and weak monotonicity for 1 ≤ r, Antitone lam, 1 ≤ N are proved in ramond_law, and weak monotonicity for all r : ℕ and Antitone lam is proved in ramond_growth_by_derivation)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.mR2",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (GSO-Projected Ramond Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines mR2 r lam N in ℤ as mult r (PowerSeries.coeff N (ZR2 r)) (fun i => 2 * (lam i : ℤ) + 1). Takes arbitrary r, N : ℕ and arbitrary lam : Fin r → ℕ without assuming 1 ≤ r, 1 ≤ N, or Antitone lam (character_expansion proves the expansion identity for all r and N)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.ZR2",
+      "discipline": "physics",
+      "canonical_reference": "Green, M. B., Schwarz, J. H., and Witten, E., Superstring Theory, Vol. 1, Chapter 4 (§4.3, Light-cone Ramond partition function); Definitions and Setup (GSO-Projected Ramond Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ZR2 r as PowerSeries.C (spinor r) * infProd (rFactor r) in PowerSeries (T r), representing twice the Ramond formal generating series before halving. Accepts any r : ℕ without assuming 1 ≤ r (ramond_law and open_superstring_gap_law assume 1 ≤ r, while character_expansion and partial_products_stable hold for all r : ℕ)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.rFactor",
+      "discipline": "physics",
+      "canonical_reference": "Green, M. B., Schwarz, J. H., and Witten, E., Superstring Theory, Vol. 1, Chapter 4 (§4.3, Light-cone Ramond string); Definitions and Setup (GSO-Projected Ramond Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines rFactor r m in PowerSeries (T r) as (1 - PowerSeries.X ^ m) * inv1 (1 + PowerSeries.X ^ m) * (vdet r m 1 * inv1 (vdet r m (-1))). Takes arbitrary r, m : ℕ without assuming 1 ≤ r or 1 ≤ m (at m = 0, 1 - PowerSeries.X ^ 0 = 0; partial_products_stable evaluates rFactor on Finset.Icc 1 K where 1 ≤ m)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.vdet",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 18 (§18.1, SO(2n+1)); Definitions and Setup (Neveu-Schwarz Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines vdet r k c in PowerSeries (T r) as the finite product over w : Option (Fin r × Bool) of 1 + PowerSeries.monomial k (c • e (vw r w)). Accepts arbitrary r, k : ℕ and c : ℤ with no positivity restriction on r or k (when k = 0, the monomial lies in degree 0)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.vw",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 18 (§18.1, SO(2n+1)); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps Option (Fin r × Bool) to Fin r → ℤ by sending none to 0, some (i, true) to Pi.single i 2, and some (i, false) to Pi.single i (-2), encoding the 2r + 1 doubled weights of the vector representation of SO(2r+1). Accepts any r : ℕ with no bound on r."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.e",
+      "discipline": "physics",
+      "canonical_reference": "Bourbaki, N., Algebra I, Chapters 1-3, Chapter III, §2 (Monoid algebras); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines e w as the single basis monomial AddMonoidAlgebra.single w 1 in T r for an exponent vector w : Fin r → ℤ. Imposes no parity, monotonicity, or sign restriction on w or r."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.T",
+      "discipline": "physics",
+      "canonical_reference": "Bourbaki, N., Algebra I, Chapters 1-3, Chapter III, §2 (Monoid algebras); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines T r as the integer additive monoid algebra AddMonoidAlgebra ℤ (Fin r → ℤ) of integer Laurent polynomials indexed by Fin r → ℤ. Accepts any r : ℕ with no bound on r (the gap law and factorization theorems impose 1 ≤ r, while character_expansion and partial_products_stable hold for all r : ℕ)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.inv1",
+      "discipline": "physics",
+      "canonical_reference": "Bourbaki, N., Algebra II, Chapters 4-7, Chapter IV, §4 (Formal power series); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines inv1 f as PowerSeries.invOfUnit f 1 for any commutative ring R and any formal power series f : PowerSeries R. Assumes nothing about the constant coefficient of f (it equals the multiplicative inverse of f when the constant coefficient is 1, and replaces the constant term by 1 before inverting otherwise)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.infProd",
+      "discipline": "physics",
+      "canonical_reference": "Bourbaki, N., Algebra II, Chapters 4-7, Chapter IV, §4 (Formal power series); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines infProd f as PowerSeries.mk (fun n => PowerSeries.coeff n (∏ m ∈ Finset.Icc 1 n, f m)) for any commutative ring R and any sequence f : ℕ → PowerSeries R. Assumes no divisibility condition on f m - 1 (at n = 0 the empty product gives constant coefficient 1; stabilization of partial products for K ≥ n on the series of this work is proved in partial_products_stable)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.spinor",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 20 (§20.1, Spin representations); Definitions and Setup (GSO-Projected Ramond Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines spinor r as the finite product over i : Fin r of e (Pi.single i 1) + e (Pi.single i (-1)) in T r, the Spin(2r+1) spinor character in doubled-weight coordinates. Accepts any r : ℕ (at r = 0 the empty product equals 1)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.mult",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 24 (§24.1, Weyl character formula); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines mult r H μ in ℤ as (H * weylDen r).coeff μ for any r : ℕ, any H : T r, and any μ : Fin r → ℤ. Imposes no symmetry or dominance condition on H or μ (the expansion identity justifying mult on ZNS and ZR2 is proved in character_expansion)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.weylDen",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 24 (§24.1, Weyl character formula); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines weylDen r in T r as (∏ i : Fin r, (1 - e (Pi.single i (-2)))) times the product over i < j in Fin r of (1 - e (Pi.single i (-2) + Pi.single j 2)) * (1 - e (Pi.single i (-2) + Pi.single j (-2))), the shifted Weyl denominator of type B_r in doubled-weight coordinates. Accepts any r : ℕ (at r = 0 the empty products equal 1)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.col",
+      "discipline": "physics",
+      "canonical_reference": "Macdonald, I. G., Symmetric Functions and Hall Polynomials, Chapter I, §1 (Partitions); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines col r h : Fin r → ℕ as rect r 1 h, placing 1 at indices i with i.val < h and 0 elsewhere. Takes arbitrary r, h : ℕ without assuming 1 ≤ h or h ≤ r (bounds 2 ≤ h ≤ r and 3 ≤ h ≤ r are stated in ns_gap_classification and open_superstring_gap_law)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.rect",
+      "discipline": "physics",
+      "canonical_reference": "Macdonald, I. G., Symmetric Functions and Hall Polynomials, Chapter I, §1 (Partitions); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines rect r k h : Fin r → ℕ as fun i => if i.val < h then k else 0. Takes arbitrary r, k, h : ℕ without assuming 1 ≤ k or h ≤ r (if r ≤ h every entry equals k, and if h = 0 or k = 0 every entry equals 0; bounds 1 ≤ k and 1 ≤ h ≤ r are imposed in ns_gap_classification)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.row",
+      "discipline": "physics",
+      "canonical_reference": "Macdonald, I. G., Symmetric Functions and Hall Polynomials, Chapter I, §1 (Partitions); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines row r k : Fin r → ℕ as rect r k 1, placing k at index 0 when 1 ≤ r and 0 at all other indices. Takes arbitrary r, k : ℕ without assuming 1 ≤ r or 1 ≤ k (those bounds are stated in open_superstring_gap_law, ns_gap_classification, and critical_dimension_law)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.gapSet",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Neveu-Schwarz Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines gapSet start m as {d : ℕ | ∃ N0, IsFirstLevel start m N0 ∧ m (N0 + d) = 0} for any type α with Zero α and LT α, any start : ℕ, and any sequence m : ℕ → α. If no N0 satisfies IsFirstLevel start m N0 then gapSet start m is empty by definition (non-vacuous existence of a positive level is proved separately in open_superstring_gap_law and ramond_law)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.IsFirstLevel",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Neveu-Schwarz Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines IsFirstLevel start m N0 as IsLeast {N | start ≤ N ∧ 0 < m N} N0 for any type α with Zero α and LT α, any start, N0 : ℕ, and any sequence m : ℕ → α. Imposes no order axioms on LT α (so 0 < m N uses only the given LT α relation and Zero α element) and no nonemptiness condition on {N | start ≤ N ∧ 0 < m N}."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.mNS",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Neveu-Schwarz Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines mNS r lam N in ℤ as cNS r lam (2 * N + 1), selecting the odd-degree coefficient at degree 2 * N + 1. Takes arbitrary r, N : ℕ and arbitrary lam : Fin r → ℕ without assuming 1 ≤ r or Antitone lam (open_superstring_gap_law, ns_gap_classification, ns_growth, ns_nonneg, and ns_massless_level assume 1 ≤ r and Antitone lam)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.cNS",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Neveu-Schwarz Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines cNS r lam n in ℤ as mult r (PowerSeries.coeff n (ZNS r)) (fun i => 2 * (lam i : ℤ)). Takes arbitrary r, n : ℕ and arbitrary lam : Fin r → ℕ without assuming 1 ≤ r or Antitone lam (nonnegativity for 1 ≤ r and Antitone lam is proved in ns_nonneg, and the expansion identity in character_expansion)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.ZNS",
+      "discipline": "physics",
+      "canonical_reference": "Green, M. B., Schwarz, J. H., and Witten, E., Superstring Theory, Vol. 1, Chapter 4 (§4.3, Light-cone NS partition function); Definitions and Setup (Neveu-Schwarz Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ZNS r as infProd (nsFactor r) in PowerSeries (T r), the full pre-projection Neveu-Schwarz formal power series before selecting odd powers. Accepts any r : ℕ with no lower bound on r (the gap law and factorization theorems assume 1 ≤ r, while character_expansion and partial_products_stable hold for all r : ℕ)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.nsFactor",
+      "discipline": "physics",
+      "canonical_reference": "Green, M. B., Schwarz, J. H., and Witten, E., Superstring Theory, Vol. 1, Chapter 4 (§4.3, Light-cone RNS string); Definitions and Setup (Neveu-Schwarz Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines nsFactor r m in PowerSeries (T r) as (1 - PowerSeries.X ^ (2 * m)) * inv1 (vdet r (2 * m) (-1)) * (vdet r (2 * m - 1) 1 * inv1 (1 + PowerSeries.X ^ (2 * m - 1))). Takes arbitrary r, m : ℕ without assuming 1 ≤ r or 1 ≤ m; the exponent 2 * m - 1 uses truncating natural-number subtraction (which evaluates to 0 at m = 0, while partial_products_stable evaluates nsFactor on Finset.Icc 1 K where 1 ≤ m)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.numParts",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines numParts lam in ℕ as ((Finset.univ.image lam).erase 0).card, the finite cardinality of the set of distinct nonzero values taken by lam : Fin r → ℕ. Takes arbitrary r : ℕ and arbitrary lam : Fin r → ℕ with no Antitone hypothesis."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.nsProduct",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Main Theorems (Theorem 1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines nsProduct r lam in PowerSeries ℤ as infProd (fun m => (1 + PowerSeries.X ^ (2 * m - 1)) ^ (alphaT r lam m).toNat) * inv1 (infProd (fun k => (1 - PowerSeries.X ^ (2 * k)) ^ (betaT r lam k).toNat)). Takes arbitrary r : ℕ and arbitrary lam : Fin r → ℕ; 2 * m - 1 is truncating natural-number subtraction (evaluated inside infProd over Finset.Icc 1 n) and Int.toNat clamps negative integers to 0 on arbitrary inputs (ns_factorization and ns_scalar_factorization prove 0 ≤ alphaT and 0 ≤ betaT for 1 ≤ r, Antitone lam, and indices ≥ 1)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.betaT",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Notation for the Exact NS Factorization)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines betaT r lam k in ℤ as 2 * (r : ℤ) - (Ccount r k : ℤ) - (Dminus r lam k : ℤ) - (Dplus r lam k : ℤ) - (if k ∈ Lstar r lam then 1 else 0), with all subtractions in ℤ. Takes arbitrary r, k : ℕ and arbitrary lam : Fin r → ℕ without assuming 1 ≤ r, 1 ≤ k, or Antitone lam (nonnegativity for 1 ≤ r, Antitone lam, 1 ≤ k is proved in ns_factorization and ns_scalar_factorization)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.Lstar",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Notation for the Exact NS Factorization)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines Lstar r lam : Finset ℕ as the image under Lval r lam of the filtered Finset of indices i : Fin r satisfying lam = 0 → i.val + 1 < r. Takes arbitrary r : ℕ and arbitrary lam : Fin r → ℕ without assuming 1 ≤ r or Antitone lam (at r = 0, Lstar 0 lam is empty)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.Lval",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Notation for the Exact NS Factorization)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines Lval r lam i in ℕ as 2 * (lam i + (r - 1 - i.val)) + 1 for r : ℕ, lam : Fin r → ℕ, and i : Fin r. Because i : Fin r guarantees i.val < r, the truncating natural-number subtraction r - 1 - i.val never underflows; the definition assumes nothing about lam (Antitone lam is assumed in ns_factorization)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.Dplus",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Notation for the Exact NS Factorization)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines Dplus r lam k in ℕ as the cardinality of the filtered Finset of pairs p : Fin r × Fin r satisfying p.1 < p.2 and Lval r lam p.1 + Lval r lam p.2 = 2 * k. Takes arbitrary r, k : ℕ and arbitrary lam : Fin r → ℕ with no Antitone or positivity hypothesis."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.Dminus",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Notation for the Exact NS Factorization)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines Dminus r lam k in ℕ as the cardinality of the filtered Finset of pairs p : Fin r × Fin r satisfying p.1 < p.2 and Lval r lam p.1 = Lval r lam p.2 + 2 * k. Takes arbitrary r, k : ℕ and arbitrary lam : Fin r → ℕ with no Antitone or positivity hypothesis."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.Ccount",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Notation for the Exact NS Factorization)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines Ccount r k in ℕ as r + 1 - k / 2 if k ≤ r, else r - k / 2 if k ≤ 2 * r - 1, else 0, using natural-number floor division k / 2 and truncating natural-number subtractions r + 1 - k / 2, 2 * r - 1, and r - k / 2. Takes arbitrary r, k : ℕ without assuming 1 ≤ r or 1 ≤ k (at r = 0, 2 * r - 1 truncates to 0 and Ccount 0 0 = 1; ns_factorization and ns_scalar_factorization assume 1 ≤ r and 1 ≤ k)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.alphaT",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Notation for the Exact NS Factorization)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines alphaT r lam m in ℤ as (∑ i : Fin r, (2 - (Ncount r (Lval r lam i) (2 * m - 1) : ℤ))) - (if 2 * m - 1 ∈ Lstar r lam then 1 else 0). Takes arbitrary r, m : ℕ and arbitrary lam : Fin r → ℕ without assuming 1 ≤ r, 1 ≤ m, or Antitone lam; 2 * m - 1 is truncating natural-number subtraction (equal to 0 at m = 0), and nonnegativity for 1 ≤ r, Antitone lam, 1 ≤ m is proved in ns_factorization and ns_scalar_factorization."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.Ncount",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Notation for the Exact NS Factorization)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines Ncount r L M in ℕ as 2 if L + M ≤ 2 * r, else 1 if |(L : ℤ) - (M : ℤ)| ≤ 2 * (r : ℤ), else 0, performing the subtraction (L : ℤ) - (M : ℤ) in ℤ rather than ℕ. Takes arbitrary r, L, M : ℕ with no parity or positivity hypothesis."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.leadExp",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Notation for the Exact NS Factorization)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines leadExp r lam in ℕ as ∑ i : Fin r, ∑ j ∈ Finset.range (lam i), if j ≤ i.val then 2 * j + 1 else 2 * (i.val + 1). Takes arbitrary r : ℕ and arbitrary lam : Fin r → ℕ without assuming 1 ≤ r, Antitone lam, or lam ≠ 0 (those hypotheses are stated in ns_factorization)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.MNS",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Definitions and Setup (Neveu-Schwarz Sector)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines MNS r lam in PowerSeries ℤ as PowerSeries.mk (cNS r lam). Takes arbitrary r : ℕ and arbitrary lam : Fin r → ℕ without assuming 1 ≤ r or Antitone lam (the product identities for 1 ≤ r and Antitone lam are proved in ns_factorization and ns_scalar_factorization)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.fer",
+      "discipline": "physics",
+      "canonical_reference": "Kac, V. G., Vertex Algebras for Beginners, Chapter 3 (Free fermions); Section 3 (Step 3.1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines fer r m i in Fock r as TensorProduct.tmul ℂ 1 (ExteriorAlgebra.ι ℂ (Finsupp.single (m, i) 1)) for r, m : ℕ and i : Fin (2 * r). The parameter m : ℕ is unrestricted, while supplying i : Fin (2 * r) requires i.val < 2 * r (so Fin (2 * r) is empty when r = 0 and nonempty only when 1 ≤ r)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.Fock",
+      "discipline": "physics",
+      "canonical_reference": "Kac, V. G., Vertex Algebras for Beginners, Chapter 3 (Free bosons and free fermions); Section 3 (Step 3.1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines Fock r as TensorProduct ℂ (MvPolynomial (ℕ × Fin (2 * r)) ℂ) (ExteriorAlgebra ℂ ((ℕ × Fin (2 * r)) →₀ ℂ)), the free graded-commutative complex algebra on bosonic and fermionic modes indexed by ℕ × Fin (2 * r). Accepts any r : ℕ with no mode cutoff and no lower bound on r (ramond_derivation and ramond_growth_by_derivation hold for all r : ℕ)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.bos",
+      "discipline": "physics",
+      "canonical_reference": "Kac, V. G., Vertex Algebras for Beginners, Chapter 3 (Free bosons); Section 3 (Step 3.1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines bos r m i in Fock r as TensorProduct.tmul ℂ (MvPolynomial.X (m, i)) 1 for r, m : ℕ and i : Fin (2 * r). Takes any m : ℕ without a bound on m, while the argument i : Fin (2 * r) forces i.val < 2 * r and hence 1 ≤ r for any supplied index (at r = 0, Fin (2 * r) is empty)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.IsModeShift",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work; Section 3 (Step 3.2)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines IsModeShift r D on ℂ-linear maps D : Fock r →ₗ[ℂ] Fock r by the ungraded Leibniz rule D (x * y) = D x * y + x * D y together with D (bos r m i) = ((m : ℂ) + 1) • bos r (m + 1) i and D (fer r m i) = ((m : ℂ) + 1) • fer r (m + 1) i for all m : ℕ and i : Fin (2 * r). Takes any r : ℕ (existence and uniqueness are proved in ramond_derivation)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.highestWeightSpace",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 16 (§16.1-§16.2, Sp(2n) highest weight vectors); Section 3 (Step 3.1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines highestWeightSpace r lam N as the Submodule ℂ (Fock r) given by the lattice infimum (⊓ and ⨅) of Module.End.eigenspace E (N : ℂ) over IsDegree r E, Module.End.eigenspace E (∑ a, t a * (lam a : ℂ)) over t : Fin r → ℂ and IsMatrixAction r (cartanMatrix r t) E, and LinearMap.ker E over A with IsRaising r A and IsMatrixAction r A E. Takes arbitrary r, N : ℕ and arbitrary lam : Fin r → ℕ without assuming Antitone lam (in Lean an empty iInf in Submodule equals ⊤; finite-dimensionality for Antitone lam is proved in ramond_growth_by_derivation)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.IsRaising",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 16 (§16.1, Sp(2n) positive roots and Borel subalgebra); Section 3 (Step 3.1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines IsRaising r A on A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ by A.transpose * symplecticForm r + symplecticForm r * A = 0 and (if i.val < r then i.val else 3 * r - 1 - i.val) < (if j.val < r then j.val else 3 * r - 1 - j.val) whenever A i j ≠ 0. Takes any r : ℕ; the truncating natural-number subtraction 3 * r - 1 - i.val appears in the else branch where ¬ (i.val < r) and i : Fin (2 * r) gives r ≤ i.val < 2 * r, so it never underflows."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.symplecticForm",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 16 (§16.1, Sp(2n)); Section 3 (Step 3.1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines symplecticForm r : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ with entry 1 if i.val + r = j.val, else -1 if j.val + r = i.val, else 0. Takes any r : ℕ (at r = 0, Fin 0 is empty and symplecticForm 0 is the 0 × 0 matrix)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.cartanMatrix",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 16 (§16.1, Sp(2n) Cartan subalgebra); Section 3 (Step 3.1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines cartanMatrix r t : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ as the diagonal matrix whose (i, i) entry is ∑ a : Fin r, (if i.val = a.val then t a else if i.val = a.val + r then -t a else 0). Takes any r : ℕ and any t : Fin r → ℂ with no restriction on r or t."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.IsMatrixAction",
+      "discipline": "physics",
+      "canonical_reference": "Bourbaki, N., Algebra I, Chapters 1-3, Chapter III, §10 (Derivations); Section 3 (Step 3.1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines IsMatrixAction r A E for any r : ℕ, any matrix A : Matrix (Fin (2 * r)) (Fin (2 * r)) ℂ, and any E : Fock r →ₗ[ℂ] Fock r, requiring the ungraded Leibniz rule and E (bos r m i) = ∑ j, A j i • bos r m j and E (fer r m i) = ∑ j, A j i • fer r m j for all m and i. Imposes no symplectic or invertibility restriction on A."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.IsDegree",
+      "discipline": "physics",
+      "canonical_reference": "Kac, V. G., Vertex Algebras for Beginners, Chapter 3 (Conformal weight grading); Section 3 (Step 3.1)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines IsDegree r E on E : Fock r →ₗ[ℂ] Fock r by the ungraded Leibniz rule together with E (bos r m i) = ((m : ℂ) + 1) • bos r m i and E (fer r m i) = ((m : ℂ) + 1) • fer r m i for all m : ℕ and i : Fin (2 * r). Takes any r : ℕ with no bound on r."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.weylNum",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 24 (§24.1, Weyl character formula); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines weylNum r μ in T r as the signed sum over σ : Equiv.Perm (Fin r) and s : Fin r → ℤˣ of ((Equiv.Perm.sign σ * ∏ i, s i : ℤˣ) : ℤ) • e (fun i => (s i : ℤ) * (μ (σ i) + rho2 r (σ i)) - rho2 r i). Takes arbitrary r : ℕ and arbitrary μ : Fin r → ℤ without assuming Antitone μ or 0 ≤ μ (those hypotheses are imposed in character_expansion)."
+    },
+    {
+      "decl": "OpenSuperstringRowOddColumnGap.rho2",
+      "discipline": "physics",
+      "canonical_reference": "Fulton, W. and Harris, J., Representation Theory: A First Course, Lecture 24 (§24.1, Weyl character formula); Definitions and Setup",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines rho2 r i in ℤ as 2 * ((r : ℤ) - 1 - (i.val : ℤ)) + 1 for r : ℕ and i : Fin r, performing all subtractions in ℤ without natural-number truncation. Accepts any r : ℕ (for r = 0, Fin 0 is empty)."
+    }
+  ]
+}

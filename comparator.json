@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenSuperstringRowOddColumnGap.open_superstring_gap_law",
+    "OpenSuperstringRowOddColumnGap.ns_factorization",
+    "OpenSuperstringRowOddColumnGap.ns_scalar_factorization",
+    "OpenSuperstringRowOddColumnGap.ns_nonneg",
+    "OpenSuperstringRowOddColumnGap.ns_massless_level",
+    "OpenSuperstringRowOddColumnGap.ns_gap_classification",
+    "OpenSuperstringRowOddColumnGap.ns_growth",
+    "OpenSuperstringRowOddColumnGap.ns_scalar_levels",
+    "OpenSuperstringRowOddColumnGap.ramond_law",
+    "OpenSuperstringRowOddColumnGap.ramond_derivation",
+    "OpenSuperstringRowOddColumnGap.ramond_growth_by_derivation",
+    "OpenSuperstringRowOddColumnGap.critical_dimension_law",
+    "OpenSuperstringRowOddColumnGap.character_expansion",
+    "OpenSuperstringRowOddColumnGap.partial_products_stable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

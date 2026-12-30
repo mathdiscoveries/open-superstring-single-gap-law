@@ -1,0 +1,149 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "d9dec04279b23f9c97c669093711b5c5e6ac5f9980911bae3f69eadee6d7e474",
+    "lake-manifest.json": "4f9217106d6864b6e30c39c23e4931d33b14cfe56bb07fe9763deeab344f466a",
+    "lakefile.toml": "6ad0fc43ea1b84a962681588e2b89020d614eddc5275a70a0b869cfe82a190b0",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "933d82ea649982b61c5681fd27c3ad7600c343d5cea1c554a3022cc0fec0bfb6",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.Ccount",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.Ccount",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.IsRaising",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.Lval",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.alphaT",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.highestWeightSpace",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.mR",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.nsFactor",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.nsProduct",
+        "details": [
+          "HSub.hSub at Nat",
+          "Int.toNat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.ns_scalar_factorization",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.ns_scalar_factorization",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.partial_products_stable",
+        "details": [
+          "HSub.hSub at Nat",
+          "Int.toNat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OpenSuperstringRowOddColumnGap.ramond_growth_by_derivation",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "OpenSuperstringRowOddColumnGap.character_expansion": "∃ (r : ℕ), True",
+      "OpenSuperstringRowOddColumnGap.critical_dimension_law": "∃ (lam : Fin 4 → ℕ) (_ : Antitone lam), True",
+      "OpenSuperstringRowOddColumnGap.ns_factorization": "∃ (r : ℕ) (_ : 1 ≤ r) (lam : Fin r → ℕ) (_ : Antitone lam) (_ : lam ≠ 0), True",
+      "OpenSuperstringRowOddColumnGap.ns_gap_classification": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "OpenSuperstringRowOddColumnGap.ns_growth": "∃ (r : ℕ) (_ : 1 ≤ r) (lam : Fin r → ℕ) (_ : Antitone lam), True",
+      "OpenSuperstringRowOddColumnGap.ns_massless_level": "∃ (r : ℕ) (_ : 1 ≤ r) (lam : Fin r → ℕ) (_ : Antitone lam), True",
+      "OpenSuperstringRowOddColumnGap.ns_nonneg": "∃ (r : ℕ) (_ : 1 ≤ r) (lam : Fin r → ℕ) (_ : Antitone lam), True",
+      "OpenSuperstringRowOddColumnGap.ns_scalar_factorization": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "OpenSuperstringRowOddColumnGap.ns_scalar_levels": "∃ (r : ℕ) (_ : 1 ≤ r), True",
+      "OpenSuperstringRowOddColumnGap.open_superstring_gap_law": "∃ (r : ℕ) (_ : 1 ≤ r) (lam : Fin r → ℕ) (_ : Antitone lam), True",
+      "OpenSuperstringRowOddColumnGap.partial_products_stable": "∃ (r : ℕ) (lam : Fin r → ℕ) (n : ℕ) (K : ℕ) (_ : n ≤ K), True",
+      "OpenSuperstringRowOddColumnGap.ramond_derivation": "∃ (r : ℕ), True",
+      "OpenSuperstringRowOddColumnGap.ramond_growth_by_derivation": "∃ (r : ℕ) (lam : Fin r → ℕ) (_ : Antitone lam), True",
+      "OpenSuperstringRowOddColumnGap.ramond_law": "∃ (r : ℕ) (_ : 1 ≤ r) (lam : Fin r → ℕ) (_ : Antitone lam), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "OpenSuperstringRowOddColumnGap.character_expansion": "8e442d6749dab787bcfd09128d51054e87b4b4d4071961371f780906ba08a509",
+      "OpenSuperstringRowOddColumnGap.critical_dimension_law": "31c0ee759be0468f88061fd88df9f2b2178a062ba56e732ff3280d436400ec34",
+      "OpenSuperstringRowOddColumnGap.ns_factorization": "c5fde506ef47d787962a2ada3b9e2da81ef65483a82fe46bfc3614ef6be452d9",
+      "OpenSuperstringRowOddColumnGap.ns_gap_classification": "583c0e69266e07e5c2a219641ef177f616b475632904aba755fd898cde573543",
+      "OpenSuperstringRowOddColumnGap.ns_growth": "1ed67d30a4d224d7fceec5da99218a561da0fbb29cc630113e5ce6aeaa49c131",
+      "OpenSuperstringRowOddColumnGap.ns_massless_level": "4ee0fa4109a346a39a1d650bc39f884443e51ff610363d3a3b18a55921b84781",
+      "OpenSuperstringRowOddColumnGap.ns_nonneg": "6e9282f3bf4c99e76474b63eeecef377bbc00fc54cefd2a5851d133ff7ae60df",
+      "OpenSuperstringRowOddColumnGap.ns_scalar_factorization": "2af96efdc1fae082eb3e37dbbc744e50f117da86e322b102fa359ae6edba8e6e",
+      "OpenSuperstringRowOddColumnGap.ns_scalar_levels": "01add4fd44553d51fae8127b382af4e286bb817115ea3798e1e03e19e0fa64fe",
+      "OpenSuperstringRowOddColumnGap.open_superstring_gap_law": "61ee73215f1d6f40bec861d05466dea45f73641f17ad444ab3da153a6971acd5",
+      "OpenSuperstringRowOddColumnGap.partial_products_stable": "263f33c0e4e4f3c4b4d8d1017112ab913a0907c64b8f1bce9899473dc4ea6b29",
+      "OpenSuperstringRowOddColumnGap.ramond_derivation": "6f89266ab3d98dd36b73c40a9ef838890679ad2495a32d9c4fbf53a52f5241b7",
+      "OpenSuperstringRowOddColumnGap.ramond_growth_by_derivation": "4e2b191903b1935b1618ec789fe10aa396b956a11161d55dee6ce5ec07a65a65",
+      "OpenSuperstringRowOddColumnGap.ramond_law": "35b1aeb81b422deffd5e61f64522e1b052dbec9e015075c4b73b64c64557c0a6"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "OpenSuperstringRowOddColumnGap"
+}
